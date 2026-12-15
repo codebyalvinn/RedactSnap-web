@@ -47,7 +47,7 @@ Semua `NEXT_PUBLIC_*` di-inline **saat build**. Ganti nilainya → build ulang �
 | `NEXT_PUBLIC_SITE_URL` | Domain kanonik (untuk OpenGraph, sitemap, canonical) | `https://redactsnap.app` (placeholder) |
 
 ### Menyiapkan checkout Polar
-1. Di dashboard Polar: **Products → New product**, tipe **one-time**, harga sesuai `site.ts` (saat ini placeholder $12; rentang yang direncanakan $12–15).
+1. Di dashboard Polar: **Products → New product**, tipe **one-time**, harga sesuai `site.ts` (harga final $9.99).
 2. Tambahkan benefit **License Keys**: activation limit = 3 (sesuai klaim "up to 3 Macs"; sesuaikan bila berubah). Tanpa masa kedaluwarsa.
 3. **Checkout Links → Create** untuk produk itu, salin URL-nya ke `NEXT_PUBLIC_POLAR_CHECKOUT_URL`.
 4. Uji dulu di sandbox (`sandbox.polar.sh`) dengan link sandbox, lalu ganti ke link produksi sebelum rilis.
@@ -128,7 +128,7 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 | M4 | 2026-12-15 | 168,8 KB gzip, `out/` 1005 KB | Lighthouse 12 (`serve`, Chromium headless): **mobile 99 / 100 / 100 / 100** (LCP 2,2 dtk, CLS 0, TBT 40 ms), **desktop 100 / 100 / 100 / 100** (LCP 0,5 dtk). 320–1920px tanpa overflow, tanpa 404, hanya origin sendiri. **Belum tercapai:** LCP mobile < 1,8 dtk (§4); DoD "URL produksi asli" (mekanisme env sudah diuji dengan URL contoh). |
 
 ### Input yang masih dibutuhkan dari alvin
-- [ ] Harga final ($12–15)
+- [x] Harga final $9.99 (2026-12-15)
 - [ ] Activation limit Polar (brief web: 3 Mac)
 - [ ] `NEXT_PUBLIC_POLAR_CHECKOUT_URL`
 - [ ] `NEXT_PUBLIC_DMG_DOWNLOAD_URL` (setelah H4S2)

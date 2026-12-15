@@ -1,27 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
 import { SFIcon } from "@/components/ui/SFIcon";
-import { CHECKOUT_EVENT, embedUrl } from "@/lib/checkout";
-import { available, links, product } from "@/lib/site";
+import { CHECKOUT_EVENT, loadPolarEmbed } from "@/lib/checkout";
+import { links, product } from "@/lib/site";
 
-const steps = [
-  { title: "Pay securely", body: `${product.paymentProvider} handles the payment as Merchant of Record.` },
-  { title: "Get your license key", body: "Issued as soon as the payment goes through." },
-  { title: "Paste it in the app", body: "Menu bar icon, then Enter License Key…" },
-];
+type Phase = "review" | "starting" | "paid";
 
-/** Payment sheet: order summary on the left, the embedded Polar checkout on the right. */
+const trust = [
+  { icon: "lock.fill", title: "Card details never touch this site", body: `You pay on ${product.paymentProvider}’s own secure page, opened on top of this one.` },
+  { icon: "checkmark.shield", title: `${product.paymentProvider} is the seller of record`, body: "As Merchant of Record it handles the payment and your receipt." },
+  { icon: "person.slash", title: "No account needed", body: `${product.name} has no sign-in. You get a license key and paste it in.` },
+] as const;
+
+const steps = ["Pay securely", "Receive your license key", "Paste it in the app"];
+
+/** Pre-payment sheet: what you get, why it is safe, then hand-off to Polar’s embedded checkout. */
 export function CheckoutDialog() {
   const ref = useRef<HTMLDialogElement>(null);
-  const [src, setSrc] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
+  const [phase, setPhase] = useState<Phase>("review");
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const open = () => {
-      if (available.checkout) setSrc((current) => current ?? embedUrl(links.checkout, window.location.origin));
-      setLoaded(false);
+      setPhase((current) => (current === "paid" ? "paid" : "review"));
+      setFailed(false);
       ref.current?.showModal();
     };
     window.addEventListener(CHECKOUT_EVENT, open);
@@ -30,97 +33,132 @@ export function CheckoutDialog() {
 
   const close = () => ref.current?.close();
 
+  const pay = async () => {
+    setPhase("starting");
+    setFailed(false);
+    try {
+      const { EmbedCheckout } = await loadPolarEmbed();
+      // Polar draws its own overlay (with its own spinner). A modal <dialog> sits in the top layer
+      // above it, so step aside first.
+      close();
+      const checkout = await EmbedCheckout.create(links.checkout, { theme: "light" });
+      checkout.addEventListener("success", () => {
+        setPhase("paid");
+        ref.current?.showModal();
+      });
+      checkout.addEventListener("close", () => setPhase((p) => (p === "paid" ? p : "review")));
+    } catch {
+      // Embed blocked or offline: the hosted checkout page works the same way.
+      setFailed(true);
+      setPhase("review");
+      if (!ref.current?.open) ref.current?.showModal();
+      window.open(links.checkout, "_blank", "noopener");
+    }
+  };
+
   return (
     <dialog
       ref={ref}
       aria-labelledby="checkout-title"
       onClick={(event) => event.target === ref.current && close()}
-      className="sheet fixed inset-0 m-auto h-[min(40rem,calc(100dvh-1.5rem))] w-[min(60rem,calc(100vw-1.5rem))] overflow-hidden rounded-window bg-canvas p-0 text-ink shadow-popover backdrop:bg-black/30 backdrop:backdrop-blur-sm"
+      className="sheet fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[min(56rem,calc(100vw-1.5rem))] overflow-y-auto rounded-window bg-canvas p-0 text-ink shadow-popover backdrop:bg-black/30 backdrop:backdrop-blur-sm"
     >
-      <div className="grid h-full md:grid-cols-[1fr_1.25fr]">
-        <aside className="hidden flex-col bg-surface-2 p-8 md:flex">
-          <p className="text-callout font-semibold text-ink-2">{product.name}</p>
-          <h2 id="checkout-title" className="mt-1 text-title">
-            Lifetime License
-          </h2>
-          <p className="mt-3 flex items-baseline gap-2">
-            <span className="text-display">{product.price.label}</span>
-            <span className="text-body text-ink-2">
-              {product.price.currency}, {product.price.note}
-            </span>
-          </p>
-          <ol className="mt-8 space-y-5">
-            {steps.map((step, index) => (
-              <li key={step.title} className="flex gap-3">
-                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-caption font-semibold text-white">
-                  {index + 1}
-                </span>
-                <div>
-                  <p className="text-callout font-semibold">{step.title}</p>
-                  <p className="text-callout text-ink-2">{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <ul className="mt-auto space-y-2 pt-8 text-callout text-ink-2">
-            <li className="flex items-center gap-2">
-              <SFIcon name="checkmark" className="size-4 text-ok" />
-              Use on up to {product.maxMacs} Macs
-            </li>
-            <li className="flex items-center gap-2">
-              <SFIcon name="checkmark" className="size-4 text-ok" />
-              {product.updates}
-            </li>
-            <li className="flex items-center gap-2">
-              <SFIcon name="lock.fill" className="size-4 text-ok" />
-              Card details go to {product.paymentProvider}, never to us
-            </li>
-          </ul>
-        </aside>
+      <button
+        type="button"
+        onClick={close}
+        aria-label="Close"
+        className="absolute top-3 right-3 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-surface-2 text-ink-2 transition-colors hover:text-ink"
+      >
+        <span aria-hidden className="text-lead leading-none">×</span>
+      </button>
 
-        <div className="relative flex min-h-0 flex-col">
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Close checkout"
-            className="absolute top-3 right-3 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-surface-2 text-ink-2 transition-colors hover:text-ink"
-          >
-            <span aria-hidden className="text-lead leading-none">×</span>
+      {phase === "paid" ? (
+        <div className="px-8 py-14 text-center">
+          <span className="mx-auto grid size-14 place-items-center rounded-full bg-ok/15">
+            <SFIcon name="checkmark" className="size-7 text-ok" />
+          </span>
+          <h2 id="checkout-title" className="mt-5 text-title">Thank you!</h2>
+          <p className="mx-auto mt-3 max-w-[44ch] text-body text-ink-2">
+            Your payment went through. Your license key arrives from {product.paymentProvider}. Open the menu bar icon,
+            choose <strong className="text-ink">Enter License Key…</strong> and paste it.
+          </p>
+          <button type="button" onClick={close} className="mt-7 h-11 cursor-pointer rounded-pill bg-accent px-6 text-callout font-medium text-white hover:bg-accent-hover">
+            Done
           </button>
-          {src ? (
-            <>
-              {!loaded && (
-                <div role="status" className="absolute inset-0 grid place-items-center text-callout text-ink-2">
-                  <span className="flex items-center gap-3">
-                    <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-hairline-strong border-t-accent" />
-                    Loading secure checkout…
-                  </span>
-                </div>
-              )}
-              <iframe
-                title={`${product.name} checkout`}
-                src={src}
-                onLoad={() => setLoaded(true)}
-                allow="payment"
-                className={`h-full w-full border-0 transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
-              />
-            </>
-          ) : (
-            <div className="grid h-full place-items-center p-8 text-center">
-              <div className="max-w-xs">
-                <SFIcon name="lock.fill" className="mx-auto size-8 text-accent" />
-                <h3 className="mt-4 text-lead font-semibold">Checkout isn’t open yet</h3>
-                <p className="mt-2 text-body text-ink-2">
-                  Payments by {product.paymentProvider} will appear here. Try the free trial in the meantime.
-                </p>
-                <Button href={links.download} className="mt-6" onClick={close}>
-                  Download Free Trial
-                </Button>
-              </div>
-            </div>
-          )}
         </div>
-      </div>
+      ) : (
+        <div className="grid md:grid-cols-[1fr_1.1fr]">
+          <section className="bg-surface-2 p-8">
+            <p className="text-callout font-semibold text-ink-2">{product.name}</p>
+            <h2 id="checkout-title" className="mt-1 text-title">Lifetime License</h2>
+            <p className="mt-3 flex items-baseline gap-2">
+              <span className="text-display">{product.price.label}</span>
+              <span className="text-body text-ink-2">{product.price.currency}, {product.price.note}</span>
+            </p>
+            <ul className="mt-6 space-y-3 text-callout">
+              {[
+                "One-time purchase, no subscription",
+                `Use on up to ${product.maxMacs} Macs`,
+                product.updates,
+                `Try ${product.trialRedactions} redactions free before you pay`,
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <SFIcon name="checkmark" className="mt-0.5 size-4 shrink-0 text-ok" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <ol className="mt-8 flex flex-wrap gap-x-4 gap-y-1 text-caption text-ink-2">
+              {steps.map((step, index) => (
+                <li key={step}>
+                  <span className="font-semibold text-ink">{index + 1}</span> {step}
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="flex flex-col p-8">
+            <p className="flex items-center gap-2 text-callout font-semibold">
+              <SFIcon name="lock.fill" className="size-4 text-ok" />
+              Secure checkout
+            </p>
+            <ul className="mt-5 space-y-5">
+              {trust.map((item) => (
+                <li key={item.title} className="flex gap-3">
+                  <SFIcon name={item.icon} className="mt-0.5 size-5 shrink-0 text-accent" />
+                  <div>
+                    <p className="text-callout font-semibold">{item.title}</p>
+                    <p className="text-callout text-ink-2">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={pay}
+              disabled={phase === "starting"}
+              className="mt-8 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-pill bg-accent text-body font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
+            >
+              {phase === "starting" ? (
+                <>
+                  <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                  Opening secure payment…
+                </>
+              ) : (
+                <>
+                  <SFIcon name="lock.fill" className="size-4" />
+                  Continue to payment · {product.price.label}
+                </>
+              )}
+            </button>
+            <p role="status" className="mt-3 text-center text-caption text-ink-2">
+              {failed
+                ? "The embedded checkout couldn’t load, so we opened it in a new tab instead."
+                : `Payments are processed by ${product.paymentProvider}, the Merchant of Record.`}
+            </p>
+          </section>
+        </div>
+      )}
     </dialog>
   );
 }

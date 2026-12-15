@@ -5,8 +5,11 @@ const env = (value: string | undefined, fallback: string) =>
   value && value.trim().length > 0 ? value.trim() : fallback;
 
 export const links = {
-  /** Polar.sh hosted checkout. Falls back to #pricing until alvin supplies the real URL. */
-  checkout: env(process.env.NEXT_PUBLIC_POLAR_CHECKOUT_URL, "#pricing"),
+  /** Polar.sh checkout link (public by design). Override with NEXT_PUBLIC_POLAR_CHECKOUT_URL. */
+  checkout: env(
+    process.env.NEXT_PUBLIC_POLAR_CHECKOUT_URL,
+    "https://buy.polar.sh/polar_cl_AgbkQiPqhvQhOnAIZLP9HMbtBb8Iyq4sPjWVD1PF41r",
+  ),
   /** Notarized DMG. Falls back to #download until the release exists. */
   download: env(process.env.NEXT_PUBLIC_DMG_DOWNLOAD_URL, "#download"),
   site: env(process.env.NEXT_PUBLIC_SITE_URL, "https://redactsnap.app"),
@@ -28,8 +31,8 @@ export const product = {
   minMacOSShort: "macOS 13+",
   architectures: "Universal (Apple Silicon & Intel)",
   trialRedactions: 20,
-  /** BLUEPRINT/README range is $12–15; final price not locked yet. */
-  price: { amount: 12, currency: "USD", label: "$12", note: "one-time" },
+  /** Final price, set by the owner on 2026-12-15 (was a $12 placeholder). Keep in sync with the Polar product. */
+  price: { amount: 9.99, currency: "USD", label: "$9.99", note: "one-time" },
   maxMacs: 3,
   updates: "Free v1.x updates",
   paymentProvider: "Polar",
