@@ -38,7 +38,7 @@ export function PrivacyBento() {
 
       <ol aria-label="Processing pipeline" className="mt-12 grid grid-cols-2 gap-2 rounded-card bg-canvas p-4 shadow-card sm:grid-cols-3 lg:grid-cols-6">
         {pipeline.map((stage, index) => (
-          <li key={stage.name} className="rounded-hud bg-surface-2 px-3 py-4">
+          <li key={stage.name} style={{ "--i": index } as React.CSSProperties} className="pipeline-step rounded-hud bg-surface-2 px-3 py-4">
             <span className="text-caption font-semibold text-ink-2">{index + 1}</span>
             <p className="mt-1 text-callout font-semibold">{stage.name}</p>
             <p className="text-caption text-ink-2">{stage.note}</p>

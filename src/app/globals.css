@@ -121,3 +121,29 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Looping highlight that walks along the privacy pipeline. Opacity and transform only. */
+@keyframes pipeline-glow {
+  0%, 18%, 100% { box-shadow: inset 0 0 0 0 transparent; transform: translateY(0); }
+  6% { box-shadow: inset 0 0 0 2px var(--color-accent); transform: translateY(-2px); }
+}
+@utility pipeline-step {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pipeline-glow 7.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 1.2s);
+  }
+}
+
+/* Ambient light-blue glow behind the whole page. Transform only, paused for reduced motion. */
+@keyframes ambient-a { 0%, 100% { transform: translate3d(-6%, 0, 0) scale(1); } 50% { transform: translate3d(10%, 12%, 0) scale(1.15); } }
+@keyframes ambient-b { 0%, 100% { transform: translate3d(8%, 6%, 0) scale(1.1); } 50% { transform: translate3d(-10%, -8%, 0) scale(0.95); } }
+@keyframes ambient-c { 0%, 100% { transform: translate3d(0, 10%, 0) scale(1); } 50% { transform: translate3d(-12%, -6%, 0) scale(1.2); } }
+@utility ambient-blob {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(96 175 255 / 0.55), rgb(96 175 255 / 0));
+  will-change: transform;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: var(--ambient) 22s ease-in-out infinite;
+  }
+}

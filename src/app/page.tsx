@@ -1,3 +1,5 @@
+import { AmbientBackground } from "@/components/ui/AmbientBackground";
+import { DetectionScan } from "@/components/sections/DetectionScan";
 import { FAQ } from "@/components/sections/FAQ";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -11,10 +13,12 @@ export default function Home() {
   return (
     <>
       <JsonLd />
+      <AmbientBackground />
       <Nav />
       <main>
         <Hero />
         <ScrollDemo />
+        <DetectionScan />
         <PrivacyBento />
         <Pricing />
         <FAQ />

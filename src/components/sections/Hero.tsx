@@ -6,7 +6,7 @@ import { links, product } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section id="top" className="overflow-hidden bg-surface pt-6 pb-16 text-center md:pt-12 md:pb-24">
+    <section id="top" className="overflow-hidden pt-6 pb-16 text-center md:pt-12 md:pb-24">
       <div className="mx-auto flex max-w-[1120px] flex-col items-center px-6">
         <Eyebrow>Menu bar app for {product.minMacOSShort}</Eyebrow>
         <h1 className="mt-3 max-w-[34ch] text-headline md:text-display">Share screenshots. Not secrets.</h1>

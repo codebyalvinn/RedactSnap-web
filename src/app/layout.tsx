@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-full bg-canvas font-sans text-ink">
+      <body className="min-h-full font-sans text-ink">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
