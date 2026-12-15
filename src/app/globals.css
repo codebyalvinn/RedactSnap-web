@@ -173,3 +173,12 @@
 .sheet[open] { opacity: 1; transform: none; }
 @starting-style { .sheet[open] { opacity: 0; transform: translateY(16px) scale(0.98); } }
 .sheet::backdrop { transition: opacity 0.3s ease, overlay 0.4s allow-discrete, display 0.4s allow-discrete; }
+
+@keyframes glow-rise { 0%, 100% { transform: scaleY(0.8); opacity: 0.75; } 50% { transform: scaleY(1.12); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .glow-bar { animation: glow-rise 5.5s ease-in-out infinite; } }
+
+/* Phones: cheaper reveals and smaller ambient glows so scrolling stays smooth. */
+@media (max-width: 767px) {
+  .reveal-hidden { filter: blur(4px); transform: translateY(28px); }
+  @keyframes rise-in { from { opacity: 0; filter: blur(4px); transform: translateY(28px); } to { opacity: 1; filter: blur(0); transform: none; } }
+}

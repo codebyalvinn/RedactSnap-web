@@ -95,7 +95,7 @@ export function ScrollDemo() {
         </div>
       </div>
 
-      <div className="px-6 py-24 md:motion-safe:hidden">
+      <div className="px-6 py-16 md:motion-safe:hidden">
         <div className="mx-auto max-w-[560px]">
           <Heading />
         </div>

@@ -5,7 +5,7 @@ import { available, links, product } from "@/lib/site";
 export function Footer() {
   return (
     <footer>
-      <div id="download" className="mx-auto flex max-w-[1120px] scroll-mt-12 flex-col items-center px-6 py-24 text-center">
+      <div id="download" className="mx-auto flex max-w-[1120px] scroll-mt-12 flex-col items-center px-6 py-16 md:py-24 text-center">
         <img src="/brand/icon-512.png" alt="" width={64} height={64} className="size-16" />
         <h2 className="mt-4 text-title">Try it on your next screenshot.</h2>
         <p className="mt-3 text-body text-ink-2">

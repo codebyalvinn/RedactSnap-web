@@ -6,6 +6,7 @@ import { useEffect } from "react";
 const targets = [
   "main > section:not(#demo) :is(h2, h2 + p, li, details, .reveal-me)",
   "#top > div > *",
+  "#demo > div:last-child :is(h2, li, .reveal-me)",
 ].join(", ");
 
 /**
