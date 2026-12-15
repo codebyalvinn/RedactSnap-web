@@ -23,7 +23,7 @@ function WindowToken({ line, index, progress }: { line: DemoLine; index: number;
 /** Fake app window full of sensitive values. Decorative. */
 export function MacWindow({ progress }: { progress: MotionValue<number> }) {
   return (
-    <div className="absolute top-[14%] left-[7%] w-[68%] overflow-hidden rounded-window bg-canvas shadow-window">
+    <div className="absolute top-[14%] left-[7%] w-[78%] sm:w-[68%] overflow-hidden rounded-window bg-canvas shadow-window">
       <div className="flex h-7 items-center gap-1.5 border-b border-hairline bg-surface-2 px-3">
         <span className="size-2.5 rounded-full bg-redact" />
         <span className="size-2.5 rounded-full bg-warn" />

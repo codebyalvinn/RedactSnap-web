@@ -35,6 +35,6 @@ export const initialRedactions: Redactions = Object.fromEntries(
 );
 
 /** Selection rectangle on the demo stage, in percent of the stage. */
-export const selection = { x0: 4, y0: 10, x1: 78, y1: 56 } as const;
+export const selection = { x0: 4, y0: 10, x1: 88, y1: 84 } as const;
 /** Size shown in the W × H label when the drag completes, in points. */
-export const selectionSize = { width: 472, height: 230 } as const;
+export const selectionSize = { width: 540, height: 344 } as const;

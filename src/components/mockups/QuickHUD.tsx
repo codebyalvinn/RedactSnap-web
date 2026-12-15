@@ -27,7 +27,7 @@ export function QuickHUD({ redacted, onToggle }: QuickHUDProps) {
           <SFIcon name="xmark" className="size-3 text-ink-2" />
         </span>
       </div>
-      <ul className="mt-1 space-y-1 rounded-control bg-canvas px-2 py-2 text-[10px] whitespace-nowrap sm:space-y-1.5 sm:text-caption">
+      <ul className="mt-1 space-y-2.5 rounded-control bg-canvas px-2 py-2 text-[10px] whitespace-nowrap sm:space-y-1.5 sm:text-caption">
         {demoLines.map((line) => (
           <li key={line.id} className="font-mono">
             <span aria-hidden className="text-ink-2">{line.prefix}</span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { m, useMotionValue } from "motion/react";
-import { DemoStage } from "@/components/mockups/DemoStage";
+import { LazyStage } from "@/components/mockups/LazyStage";
 import { demoSteps } from "@/components/sections/steps/demoSteps";
 import type { Redactions } from "@/lib/demo-data";
 import { spring } from "@/lib/motion";
@@ -33,7 +33,7 @@ export function StaticStep({ index, redacted, onToggle }: StaticStepProps) {
       <p className="mt-2 text-body text-ink-2">{step.body}</p>
       <p className="sr-only">{step.summary}</p>
       <div className="mt-4">
-        <DemoStage progress={{ select, blur, hud, drag }} redacted={redacted} onToggle={onToggle} hudActive={index === 2} />
+        <LazyStage progress={{ select, blur, hud, drag }} redacted={redacted} onToggle={onToggle} hudActive={index === 2} />
       </div>
     </m.li>
   );

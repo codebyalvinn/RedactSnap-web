@@ -112,11 +112,11 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [x] DoD M3 lulus (klaim tertelusur ke README app, tanpa hardcode harga)
 
 ### M4: Responsive Polish, SEO/OpenGraph Meta, Lighthouse Performance Audit & Production Static Build Verification
-- [ ] Audit responsif 320–1920px
-- [ ] Metadata lengkap, OpenGraph image 1200×630, Twitter card, `icon.svg`
-- [ ] `sitemap.ts`, `robots.ts`, JSON-LD `SoftwareApplication`
-- [ ] Lighthouse mobile: Perf ≥ 95, A11y/BP/SEO 100 (angka dicatat di log)
-- [ ] Build dengan env produksi, uji `out/` di host statis, 0 request pihak ketiga
+- [x] Audit responsif 320–1920px
+- [x] Metadata lengkap, OpenGraph image 1200×630, Twitter card, `icon.svg`
+- [x] `sitemap.ts`, `robots.ts`, JSON-LD `SoftwareApplication`
+- [x] Lighthouse mobile: Perf ≥ 95, A11y/BP/SEO 100 (angka dicatat di log)
+- [ ] Build dengan env produksi, uji `out/` di host statis, 0 request pihak ketiga (**sebagian:** host statis & 0 pihak ketiga lulus; build dengan URL produksi asli menunggu URL)
 
 ### Log
 | Milestone | Tanggal | JS first-load `/` | Catatan |
@@ -125,7 +125,7 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 | M1 | 2026-12-15 | 153,8 KB gzip | DoD lulus: CLS 0 di 375/768/1440 (Chromium headless), menu via keyboard/Esc/klik luar. Perbaikan: CSS terkompilasi membuang `backdrop-filter` standar (kaca mati di Chrome/Firefox); fitur Motion di-lazy-load. Belum diuji di Safari/Firefox. |
 | M2 | 2026-12-15 | 168,2 KB gzip | DoD lulus di Chromium headless: 0 long task saat scroll 240 frame, CLS 0, state sama setelah scroll maju/mundur, toggle via keyboard & mouse, mobile/reduced-motion statis. Belum diuji di perangkat asli, Safari, Firefox. |
 | M3 | 2026-12-15 | 168,3 KB gzip | DoD lulus: klaim privasi dari README app, FAQ terbuka tanpa JS, tanpa hardcode harga/trial/jumlah Mac. FAQ refund & pindah Mac sengaja tidak dibuat (belum ada kebijakan). |
-| M4 | | | |
+| M4 | 2026-12-15 | 168,8 KB gzip, `out/` 1005 KB | Lighthouse 12 (`serve`, Chromium headless): **mobile 99 / 100 / 100 / 100** (LCP 2,2 dtk, CLS 0, TBT 40 ms), **desktop 100 / 100 / 100 / 100** (LCP 0,5 dtk). 320–1920px tanpa overflow, tanpa 404, hanya origin sendiri. **Belum tercapai:** LCP mobile < 1,8 dtk (§4); DoD "URL produksi asli" (mekanisme env sudah diuji dengan URL contoh). |
 
 ### Input yang masih dibutuhkan dari alvin
 - [ ] Harga final ($12–15)
@@ -133,3 +133,5 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [ ] `NEXT_PUBLIC_POLAR_CHECKOUT_URL`
 - [ ] `NEXT_PUBLIC_DMG_DOWNLOAD_URL` (setelah H4S2)
 - [ ] Domain (`NEXT_PUBLIC_SITE_URL`)
+- [ ] Kebijakan refund dan pindah Mac (belum ada di FAQ)
+- [ ] Konfirmasi "Free v1.x updates" (diklaim situs, belum ada di dokumen app)

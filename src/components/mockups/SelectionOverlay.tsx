@@ -51,9 +51,11 @@ export function SelectionOverlay({ drag, dim }: SelectionOverlayProps) {
       <m.div className="absolute inset-0" style={{ x: cursorX, y: cursorY }}>
         <span className="absolute -top-2 left-0 h-4 w-px bg-ink" />
         <span className="absolute top-0 -left-2 h-px w-4 bg-ink" />
-        <m.span className="absolute top-1.5 left-1.5 rounded-[4px] bg-ink px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap text-white">
-          {label}
-        </m.span>
+        <span className="absolute top-1.5 left-0 flex w-0 justify-end">
+          <m.span className="mr-1.5 rounded-[4px] bg-ink px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap text-white">
+            {label}
+          </m.span>
+        </span>
       </m.div>
     </m.div>
   );

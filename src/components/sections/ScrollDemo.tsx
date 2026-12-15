@@ -2,7 +2,7 @@
 
 import { useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef, useState } from "react";
-import { DemoStage } from "@/components/mockups/DemoStage";
+import { LazyStage } from "@/components/mockups/LazyStage";
 import { demoSteps } from "@/components/sections/steps/demoSteps";
 import { StaticStep } from "@/components/sections/steps/StaticStep";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -56,7 +56,7 @@ export function ScrollDemo() {
         <div className="sticky top-0 flex h-screen items-center pt-12">
           <div className="mx-auto grid w-full max-w-[1120px] grid-cols-[1.9fr_1fr] items-center gap-8 px-6 lg:gap-12">
             <div className="mx-auto w-full max-w-[calc((100vh-8rem)*4/3)]">
-              <DemoStage progress={{ select, blur, hud, drag }} redacted={redacted} onToggle={toggle} hudActive={active === 2} />
+              <LazyStage progress={{ select, blur, hud, drag }} redacted={redacted} onToggle={toggle} hudActive={active === 2} />
             </div>
             <div>
               <Heading />

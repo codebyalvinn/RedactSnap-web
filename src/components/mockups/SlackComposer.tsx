@@ -5,7 +5,7 @@ export function SlackComposer() {
       <div className="flex h-7 items-center border-b border-hairline bg-surface-2 px-3 text-caption font-semibold">
         # engineering
       </div>
-      <p className="px-3 pt-2 text-caption text-ink-2">Here’s the failing deploy</p>
+      <p className="truncate px-3 pt-2 text-caption text-ink-2">Here’s the failing deploy</p>
     </div>
   );
 }
