@@ -12,6 +12,12 @@ export const links = {
   site: env(process.env.NEXT_PUBLIC_SITE_URL, "https://redactsnap.app"),
 } as const;
 
+/** False while a link is still the in-page fallback, so the page can say so instead of pretending. */
+export const available = {
+  checkout: !links.checkout.startsWith("#"),
+  download: !links.download.startsWith("#"),
+} as const;
+
 export const product = {
   name: "RedactSnap",
   tagline: "Screenshots that are safe to share, in one shortcut.",
@@ -26,6 +32,8 @@ export const product = {
   price: { amount: 12, currency: "USD", label: "$12", note: "one-time" },
   maxMacs: 3,
   updates: "Free v1.x updates",
+  paymentProvider: "Polar",
+  copyrightYear: 2026,
   categories: [
     "Email addresses",
     "API keys & tokens",

@@ -1,5 +1,9 @@
+import { FAQ } from "@/components/sections/FAQ";
+import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Nav } from "@/components/sections/Nav";
+import { Pricing } from "@/components/sections/Pricing";
+import { PrivacyBento } from "@/components/sections/PrivacyBento";
 import { ScrollDemo } from "@/components/sections/ScrollDemo";
 
 export default function Home() {
@@ -9,7 +13,11 @@ export default function Home() {
       <main>
         <Hero />
         <ScrollDemo />
+        <PrivacyBento />
+        <Pricing />
+        <FAQ />
       </main>
+      <Footer />
     </>
   );
 }

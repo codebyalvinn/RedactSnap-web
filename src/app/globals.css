@@ -105,6 +105,14 @@
     var(--color-surface-2);
 }
 
+/* Native <details> answers ease open (no JavaScript). Browsers without @starting-style just snap. */
+@utility disclosure-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.2s var(--ease-mac);
+  @starting-style { grid-template-rows: 0fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

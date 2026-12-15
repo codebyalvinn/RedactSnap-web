@@ -105,11 +105,11 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [x] Fallback mobile & reduced-motion (4 kartu statis); DoD M2 lulus (tanpa long task > 50 ms)
 
 ### M3: Privacy/Offline Architecture Bento Grid, Polar.sh Lifetime Pricing Section, FAQ & Footer
-- [ ] `sections/PrivacyBento`: diagram pipeline lokal + kartu bukti (0 network saat capture, no account/analytics, notarized & Hardened Runtime, hanya izin Screen Recording, verifikasi via LuLu/nettop)
-- [ ] `sections/Pricing`: satu kartu Lifetime (harga, 20 free redactions, one-time, up to 3 Macs, free v1.x updates), tombol ke Polar
-- [ ] `sections/FAQ`: `<details>` native (privasi, trial, aktivasi, ganti Mac, refund, macOS 13, Intel)
-- [ ] `sections/Footer` + anchor `#download`
-- [ ] DoD M3 lulus (klaim tertelusur ke README app, tanpa hardcode harga)
+- [x] `sections/PrivacyBento`: diagram pipeline lokal + kartu bukti (0 network saat capture, no account/analytics, notarized & Hardened Runtime, hanya izin Screen Recording, verifikasi via LuLu/nettop)
+- [x] `sections/Pricing`: satu kartu Lifetime (harga, 20 free redactions, one-time, up to 3 Macs, free v1.x updates), tombol ke Polar
+- [x] `sections/FAQ`: `<details>` native (privasi, trial, aktivasi, jumlah Mac, macOS 13, Intel)
+- [x] `sections/Footer` + anchor `#download`
+- [x] DoD M3 lulus (klaim tertelusur ke README app, tanpa hardcode harga)
 
 ### M4: Responsive Polish, SEO/OpenGraph Meta, Lighthouse Performance Audit & Production Static Build Verification
 - [ ] Audit responsif 320–1920px
@@ -124,7 +124,7 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 | Phase 1 | 2026-12-15 | – | Scaffold + docs. Next 16.5.1, React 19.3.1, Tailwind 4.3.3, motion 15.0.2 |
 | M1 | 2026-12-15 | 153,8 KB gzip | DoD lulus: CLS 0 di 375/768/1440 (Chromium headless), menu via keyboard/Esc/klik luar. Perbaikan: CSS terkompilasi membuang `backdrop-filter` standar (kaca mati di Chrome/Firefox); fitur Motion di-lazy-load. Belum diuji di Safari/Firefox. |
 | M2 | 2026-12-15 | 168,2 KB gzip | DoD lulus di Chromium headless: 0 long task saat scroll 240 frame, CLS 0, state sama setelah scroll maju/mundur, toggle via keyboard & mouse, mobile/reduced-motion statis. Belum diuji di perangkat asli, Safari, Firefox. |
-| M3 | | | |
+| M3 | 2026-12-15 | 168,3 KB gzip | DoD lulus: klaim privasi dari README app, FAQ terbuka tanpa JS, tanpa hardcode harga/trial/jumlah Mac. FAQ refund & pindah Mac sengaja tidak dibuat (belum ada kebijakan). |
 | M4 | | | |
 
 ### Input yang masih dibutuhkan dari alvin
