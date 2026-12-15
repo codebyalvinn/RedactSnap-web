@@ -16,7 +16,7 @@ export function Pricing() {
     <Section id="pricing" className="flex flex-col items-center text-center">
       <Eyebrow>Pricing</Eyebrow>
       <h2 className="mt-2 text-title md:text-headline">Pay once. Keep it.</h2>
-      <div className="mt-12 w-full max-w-sm rounded-card bg-canvas p-8 text-left shadow-popover">
+      <div className="reveal-me mt-12 w-full max-w-sm rounded-card bg-canvas p-8 text-left shadow-popover">
         <h3 className="text-callout font-semibold text-ink-2">Lifetime License</h3>
         <p className="mt-2 flex items-baseline gap-2">
           <span className="text-display">{product.price.label}</span>

@@ -135,15 +135,23 @@
 }
 
 /* Ambient light-blue glow behind the whole page. Transform only, paused for reduced motion. */
-@keyframes ambient-a { 0%, 100% { transform: translate3d(-6%, 0, 0) scale(1); } 50% { transform: translate3d(10%, 12%, 0) scale(1.15); } }
-@keyframes ambient-b { 0%, 100% { transform: translate3d(8%, 6%, 0) scale(1.1); } 50% { transform: translate3d(-10%, -8%, 0) scale(0.95); } }
-@keyframes ambient-c { 0%, 100% { transform: translate3d(0, 10%, 0) scale(1); } 50% { transform: translate3d(-12%, -6%, 0) scale(1.2); } }
+@keyframes ambient-a { 0%, 100% { transform: translate3d(-15%, -5%, 0) scale(1); } 50% { transform: translate3d(30%, 25%, 0) scale(1.25); } }
+@keyframes ambient-b { 0%, 100% { transform: translate3d(15%, 15%, 0) scale(1.15); } 50% { transform: translate3d(-35%, -20%, 0) scale(0.9); } }
+@keyframes ambient-c { 0%, 100% { transform: translate3d(-20%, 15%, 0) scale(1); } 50% { transform: translate3d(35%, -25%, 0) scale(1.25); } }
 @utility ambient-blob {
   position: absolute;
   border-radius: 9999px;
   background: radial-gradient(closest-side, rgb(96 175 255 / 0.55), rgb(96 175 255 / 0));
   will-change: transform;
   @media (prefers-reduced-motion: no-preference) {
-    animation: var(--ambient) 22s ease-in-out infinite;
+    animation: var(--ambient) var(--ambient-speed, 10s) ease-in-out infinite;
   }
 }
+
+/* Scroll reveal: only applied by RevealOnScroll, so no-JS visitors see everything. */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+.reveal-hidden.reveal-in { opacity: 1; transform: none; }

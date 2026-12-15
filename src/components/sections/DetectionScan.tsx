@@ -91,7 +91,7 @@ export function DetectionScan() {
               <span className="ml-2 text-caption text-ink-2">deploy.log</span>
             </div>
             <div className="relative overflow-hidden rounded-b-window py-2">
-              <ul>
+              <ul data-no-reveal>
                 {rows.map((row, i) => (
                   <Row key={row.id} t={t} index={i} />
                 ))}

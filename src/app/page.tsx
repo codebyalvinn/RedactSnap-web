@@ -1,3 +1,4 @@
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { DetectionScan } from "@/components/sections/DetectionScan";
 import { FAQ } from "@/components/sections/FAQ";
@@ -14,6 +15,7 @@ export default function Home() {
     <>
       <JsonLd />
       <AmbientBackground />
+      <RevealOnScroll />
       <Nav />
       <main>
         <Hero />
