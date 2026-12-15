@@ -17,7 +17,7 @@ const sizes = {
 export function Button({ variant = "primary", size = "md", className = "", ...props }: ButtonProps) {
   return (
     <a
-      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill font-medium transition-colors ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill font-medium transition-[color,background-color,transform,box-shadow] duration-200 hover:-translate-y-px active:translate-y-0 active:scale-[0.97] ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     />
   );

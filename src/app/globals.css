@@ -151,7 +151,20 @@
 /* Scroll reveal: only applied by RevealOnScroll, so no-JS visitors see everything. */
 .reveal-hidden {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  filter: blur(12px);
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), filter 0.7s ease-out var(--reveal-delay, 0ms);
 }
-.reveal-hidden.reveal-in { opacity: 1; transform: none; }
+.reveal-hidden.reveal-in { opacity: 1; filter: blur(0); transform: none; }
+
+/* Page-load entrance: floating nav drops in, hero blocks rise out of a blur one after another. */
+@keyframes rise-in { from { opacity: 0; filter: blur(14px); transform: translateY(40px); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-in { animation: drop-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  #top > div > * { animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  #top > div > :nth-child(2) { animation-delay: 0.08s; }
+  #top > div > :nth-child(3) { animation-delay: 0.16s; }
+  #top > div > :nth-child(4) { animation-delay: 0.24s; }
+  #top > div > :nth-child(5) { animation-delay: 0.36s; }
+}

@@ -51,9 +51,9 @@ export function ScrollDemo() {
   };
 
   return (
-    <section id="demo" aria-label="Demo" className="scroll-mt-12">
+    <section id="demo" aria-label="Demo" className="scroll-mt-20">
       <div ref={trackRef} className="relative hidden h-[400vh] md:motion-safe:block">
-        <div className="sticky top-0 flex h-screen items-center pt-12">
+        <div className="sticky top-0 flex h-screen items-center pt-16">
           <div className="mx-auto grid w-full max-w-[1120px] grid-cols-[1.9fr_1fr] items-center gap-8 px-6 lg:gap-12">
             <div className="mx-auto w-full max-w-[calc((100vh-8rem)*4/3)]">
               <LazyStage progress={{ select, blur, hud, drag }} redacted={redacted} onToggle={toggle} hudActive={active === 2} />

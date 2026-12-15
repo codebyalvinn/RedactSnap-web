@@ -48,7 +48,7 @@ export function PrivacyBento() {
 
       <ul className="mt-4 grid gap-4 md:grid-cols-3">
         {cards.map((card) => (
-          <li key={card.title} className={`rounded-card bg-surface-2 p-6 ${card.wide ? "md:col-span-2" : ""}`}>
+          <li key={card.title} className={`rounded-card bg-surface-2 p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-card ${card.wide ? "md:col-span-2" : ""}`}>
             <SFIcon name={card.icon} className="size-7 text-accent" />
             <h3 className="mt-4 text-lead font-semibold">{card.title}</h3>
             <p className="mt-2 max-w-[60ch] text-body text-ink-2">{card.body}</p>

@@ -12,8 +12,8 @@ const anchors = [
 
 export function Nav() {
   return (
-    <header className="glass-thin sticky top-0 z-50">
-      <nav aria-label="Main" className="mx-auto flex h-12 max-w-[1120px] items-center justify-between gap-4 px-6">
+    <header className="pointer-events-none sticky top-3 z-50 px-3">
+      <nav aria-label="Main" className="glass pointer-events-auto nav-in mx-auto flex h-12 max-w-[1000px] items-center justify-between gap-4 rounded-[34px] pr-2 pl-5">
         <a href="#top" className="flex items-center gap-2 text-callout font-semibold">
           <SFIcon name={product.menuBarSymbol} />
           {product.name}
