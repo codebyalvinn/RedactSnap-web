@@ -46,10 +46,13 @@ export function CheckoutDialog() {
   const ref = useRef<HTMLDialogElement>(null);
   const [starting, setStarting] = useState(false);
   const [failed, setFailed] = useState(false);
+  const receiptRef = useRef<HTMLDialogElement>(null);
+  const [paidAt, setPaidAt] = useState<Date | null>(null);
 
   useEffect(() => {
     const open = () => {
       setFailed(false);
+      setPaidAt(null);
       ref.current?.showModal();
     };
     window.addEventListener(CHECKOUT_EVENT, open);
@@ -68,6 +71,12 @@ export function CheckoutDialog() {
       close();
       const checkout = await EmbedCheckout.create(links.checkout, { theme: "light" });
       checkout.addEventListener("close", () => setStarting(false));
+      // Polar keeps its own confirmation (with the license key) underneath; our receipt sits on top
+      // of it in the top layer, and closing the receipt reveals the key.
+      checkout.addEventListener("success", () => {
+        setPaidAt(new Date());
+        receiptRef.current?.showModal();
+      });
     } catch {
       // Embed blocked or offline: the hosted checkout page works the same way.
       setFailed(true);
@@ -77,7 +86,13 @@ export function CheckoutDialog() {
     setStarting(false);
   };
 
+  const closeReceipt = () => receiptRef.current?.close();
+  const when = paidAt
+    ? `${paidAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · ${paidAt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`
+    : "";
+
   return (
+    <>
     <dialog
       ref={ref}
       aria-labelledby="checkout-title"
@@ -163,5 +178,66 @@ export function CheckoutDialog() {
         </section>
       </div>
     </dialog>
+
+    <dialog
+      ref={receiptRef}
+      aria-labelledby="receipt-title"
+      onClick={(event) => event.target === receiptRef.current && closeReceipt()}
+      className="sheet fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[min(26rem,calc(100vw-1rem))] overflow-visible bg-transparent p-0 text-ink backdrop:bg-[#0b1220]/55 backdrop:backdrop-blur-sm"
+    >
+      <div className="ticket-shadow max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain">
+        <div className="ticket-top rounded-t-[26px] bg-canvas px-7 pt-8 pb-7 text-center">
+          <span className="ticket-pop mx-auto grid size-16 place-items-center rounded-full bg-ok/12">
+            <SFIcon name="checkmark" className="size-8 text-ok" />
+          </span>
+          <h2 id="receipt-title" className="ticket-rise mt-4 text-title">Thank you!</h2>
+          <p className="ticket-rise mt-1 text-callout text-ink-2" style={{ animationDelay: "80ms" }}>
+            Your payment went through and your license is ready.
+          </p>
+        </div>
+        <div className="ticket-scallop">
+          <div className="ticket-bottom relative bg-canvas px-7 pt-7 pb-9">
+            <span aria-hidden className="absolute inset-x-7 top-0 border-t-2 border-dashed border-hairline-strong" />
+            <dl className="ticket-rise grid grid-cols-[1fr_auto] gap-x-4 gap-y-5" style={{ animationDelay: "160ms" }}>
+              <div>
+                <dt className="text-caption font-medium tracking-wide text-ink-2 uppercase">Order</dt>
+                <dd className="mt-1 text-body font-semibold">Lifetime License</dd>
+              </div>
+              <div className="text-right">
+                <dt className="text-caption font-medium tracking-wide text-ink-2 uppercase">Amount</dt>
+                <dd className="mt-1 text-body font-semibold">{product.price.currency === "USD" ? `$${product.price.amount.toFixed(2)}` : product.price.label}</dd>
+              </div>
+              <div className="col-span-2">
+                <dt className="text-caption font-medium tracking-wide text-ink-2 uppercase">Date &amp; time</dt>
+                <dd className="mt-1 text-body font-semibold">{when}</dd>
+              </div>
+            </dl>
+            <div className="ticket-rise mt-5 flex items-center gap-3 rounded-hud bg-surface-2 px-4 py-3" style={{ animationDelay: "240ms" }}>
+              <SFIcon name="lock.fill" className="size-5 shrink-0 text-accent" />
+              <div>
+                <p className="text-callout font-semibold">Paid securely</p>
+                <p className="text-caption text-ink-2">Processed by {product.paymentProvider}, Merchant of Record</p>
+              </div>
+            </div>
+            <div className="ticket-rise mt-3 flex items-start gap-3 rounded-hud border border-dashed border-hairline-strong px-4 py-3" style={{ animationDelay: "320ms" }}>
+              <SFIcon name="checkmark.shield" className="mt-0.5 size-5 shrink-0 text-ok" />
+              <p className="text-callout text-ink-2">
+                <span className="font-semibold text-ink">Your license key</span> is on the next screen. Copy it, then
+                choose <span className="font-semibold text-ink">Enter License Key…</span> from the menu bar icon.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={closeReceipt}
+              className="ticket-rise mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-control bg-accent text-body font-medium text-white transition-[background-color,transform] hover:bg-accent-hover active:scale-[0.98]"
+              style={{ animationDelay: "400ms" }}
+            >
+              Show my license key
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    </>
   );
 }
