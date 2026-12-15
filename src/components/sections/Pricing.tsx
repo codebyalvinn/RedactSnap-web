@@ -1,8 +1,8 @@
-import { Button } from "@/components/ui/Button";
+import { BuyButton } from "@/components/ui/BuyButton";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { SFIcon } from "@/components/ui/SFIcon";
-import { available, links, product } from "@/lib/site";
+import { available, product } from "@/lib/site";
 
 const included = [
   `${product.trialRedactions} free redactions before you pay`,
@@ -32,9 +32,7 @@ export function Pricing() {
             </li>
           ))}
         </ul>
-        <Button href={links.checkout} className="mt-8 w-full">
-          Buy Lifetime License
-        </Button>
+        <BuyButton className="mt-8 w-full">Buy Lifetime License</BuyButton>
         <p className="mt-3 text-center text-caption text-ink-2">
           {available.checkout ? "" : "Checkout isn’t open yet. "}
           Payments by {product.paymentProvider} (Merchant of Record).

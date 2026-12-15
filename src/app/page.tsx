@@ -1,5 +1,6 @@
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
+import { CheckoutDialog } from "@/components/sections/CheckoutDialog";
 import { DetectionScan } from "@/components/sections/DetectionScan";
 import { FAQ } from "@/components/sections/FAQ";
 import { Footer } from "@/components/sections/Footer";
@@ -26,6 +27,7 @@ export default function Home() {
         <FAQ />
       </main>
       <Footer />
+      <CheckoutDialog />
     </>
   );
 }

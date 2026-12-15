@@ -168,3 +168,9 @@
   #top > div > :nth-child(4) { animation-delay: 0.24s; }
   #top > div > :nth-child(5) { animation-delay: 0.36s; }
 }
+
+/* Native <dialog> sheet: fades and rises in, and out again, with no JS timers. */
+.sheet { opacity: 0; transform: translateY(16px) scale(0.98); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.4s allow-discrete, display 0.4s allow-discrete; }
+.sheet[open] { opacity: 1; transform: none; }
+@starting-style { .sheet[open] { opacity: 0; transform: translateY(16px) scale(0.98); } }
+.sheet::backdrop { transition: opacity 0.3s ease, overlay 0.4s allow-discrete, display 0.4s allow-discrete; }

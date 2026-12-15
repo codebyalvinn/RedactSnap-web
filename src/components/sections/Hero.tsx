@@ -1,4 +1,5 @@
 import { HeroMiniPreview } from "@/components/mockups/HeroMiniPreview";
+import { BuyButton } from "@/components/ui/BuyButton";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Kbd } from "@/components/ui/Kbd";
@@ -16,9 +17,7 @@ export function Hero() {
         </p>
         <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row md:mt-8">
           <Button href={links.download}>Download Free Trial · {product.minMacOSShort}</Button>
-          <Button variant="secondary" href={links.checkout}>
-            Buy Lifetime License
-          </Button>
+          <BuyButton variant="secondary">Buy Lifetime License</BuyButton>
         </div>
         <div className="mt-6 w-full md:mt-10">
           <HeroMiniPreview />
