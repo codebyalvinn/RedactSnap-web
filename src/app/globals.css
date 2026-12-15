@@ -13,10 +13,9 @@
   --color-ink: #1d1d1f;
   --color-ink-2: #6e6e73;
   --color-ink-3: #86868b;
-  /* Accents (system blue / indigo) */
-  --color-accent: #0071e3;
-  --color-accent-hover: #0077ed;
-  --color-indigo: #5e5ce6;
+  /* Accent: app blue (matches the app's Brand.swift) */
+  --color-accent: #3c85e2;
+  --color-accent-hover: #3577cc;
   /* Semantic (HUD states from BLUEPRINT §1/§5) */
   --color-redact: #ff3b30;
   --color-warn: #ff9f0a;
@@ -65,8 +64,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
-  ::selection { background: rgb(0 113 227 / 0.18); }
-  :focus-visible { outline: 3px solid rgb(0 113 227 / 0.5); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgb(60 133 226 / 0.18); }
+  :focus-visible { outline: 3px solid rgb(60 133 226 / 0.5); outline-offset: 2px; border-radius: 6px; }
 }
 
 /* Glass materials. Always use these utilities, never ad-hoc blur values.
@@ -100,7 +99,7 @@
 @utility wallpaper {
   background:
     radial-gradient(60% 70% at 15% 20%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 70%),
-    radial-gradient(55% 65% at 85% 30%, color-mix(in srgb, var(--color-indigo) 32%, transparent), transparent 70%),
+    radial-gradient(55% 65% at 85% 30%, color-mix(in srgb, #5b9bf0 32%, transparent), transparent 70%),
     radial-gradient(70% 60% at 55% 100%, color-mix(in srgb, var(--color-redact) 12%, transparent), transparent 70%),
     var(--color-surface-2);
 }

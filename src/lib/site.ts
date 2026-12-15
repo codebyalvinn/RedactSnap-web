@@ -26,7 +26,7 @@ export const product = {
   tagline: "Screenshots that are safe to share, in one shortcut.",
   shortcut: "⌘⇧X",
   shortcutKeys: ["⌘", "⇧", "X"],
-  menuBarSymbol: "eye.slash.fill",
+  menuBarIcon: "/brand/menubar-template.svg",
   minMacOS: "macOS 13 Ventura",
   minMacOSShort: "macOS 13+",
   architectures: "Universal (Apple Silicon & Intel)",

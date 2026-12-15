@@ -1,5 +1,6 @@
 "use client";
 
+import { MenuBarIcon } from "@/components/ui/MenuBarIcon";
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import { SFIcon } from "@/components/ui/SFIcon";
@@ -60,7 +61,7 @@ export function MenuBar({ onRedact }: { onRedact: () => void }) {
             onClick={() => setOpen((value) => !value)}
             className={`flex h-6 w-8 cursor-pointer items-center justify-center rounded-control ${open ? "bg-hairline-strong" : "hover:bg-hairline"}`}
           >
-            <SFIcon name={product.menuBarSymbol} />
+            <MenuBarIcon />
           </button>
           <AnimatePresence>
             {open && (
