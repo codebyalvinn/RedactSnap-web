@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   RedactSnap web design tokens. Spec: web/CLAUDE.md §2.
+   Light-first only. No dark-mode overrides in v1.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Surfaces */
+  --color-canvas: #ffffff;
+  --color-surface: #fbfbfd;
+  --color-surface-2: #f5f5f7;
+  /* Ink */
+  --color-ink: #1d1d1f;
+  --color-ink-2: #6e6e73;
+  --color-ink-3: #86868b;
+  /* Accents (system blue / indigo) */
+  --color-accent: #0071e3;
+  --color-accent-hover: #0077ed;
+  --color-indigo: #5e5ce6;
+  /* Semantic (HUD states from BLUEPRINT §1/§5) */
+  --color-redact: #ff3b30;
+  --color-warn: #ff9f0a;
+  --color-ok: #34c759;
+  /* Hairlines */
+  --color-hairline: rgb(0 0 0 / 0.08);
+  --color-hairline-strong: rgb(0 0 0 / 0.12);
+
+  /* Typography: SF Pro via system stack, no web font download */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, monospace;
+
+  --text-display: 4rem;     --text-display--line-height: 1.05;  --text-display--letter-spacing: -0.035em; --text-display--font-weight: 700;
+  --text-headline: 3rem;    --text-headline--line-height: 1.08; --text-headline--letter-spacing: -0.03em;  --text-headline--font-weight: 700;
+  --text-title: 2rem;       --text-title--line-height: 1.125;   --text-title--letter-spacing: -0.02em;     --text-title--font-weight: 600;
+  --text-lead: 1.3125rem;   --text-lead--line-height: 1.4;      --text-lead--letter-spacing: -0.01em;
+  --text-body: 1.0625rem;   --text-body--line-height: 1.47;     --text-body--letter-spacing: -0.005em;
+  --text-callout: 0.875rem; --text-callout--line-height: 1.43;
+  --text-caption: 0.75rem;  --text-caption--line-height: 1.33;  --text-caption--letter-spacing: 0.01em;
+
+  /* Radii (macOS window = 12, popover/HUD = 14, card = 20) */
+  --radius-control: 8px;
+  --radius-window: 12px;
+  --radius-hud: 14px;
+  --radius-card: 20px;
+  --radius-pill: 980px;
+
+  /* Elevation */
+  --shadow-hairline: 0 0 0 1px rgb(0 0 0 / 0.08);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px rgb(0 0 0 / 0.04);
+  --shadow-popover: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.12);
+  --shadow-window: 0 0 0 0.5px rgb(0 0 0 / 0.15), 0 4px 12px rgb(0 0 0 / 0.08), 0 24px 64px rgb(0 0 0 / 0.18);
+
+  /* Motion (CSS side; JS springs live in src/lib/motion.ts) */
+  --ease-mac: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: rgb(0 113 227 / 0.18); }
+  :focus-visible { outline: 3px solid rgb(0 113 227 / 0.5); outline-offset: 2px; border-radius: 6px; }
+}
+
+/* Glass materials. Always use these utilities, never ad-hoc blur values. */
+@utility glass {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--color-hairline);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), var(--shadow-popover);
+}
+@utility glass-thin {
+  background: rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border-bottom: 1px solid var(--color-hairline);
+}
+@utility glass-thick {
+  background: rgb(246 246 248 / 0.82);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border: 1px solid var(--color-hairline);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), var(--shadow-window);
+}
+/* Fallback for browsers without backdrop-filter: opaque, still legible */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-thin, .glass-thick { background: rgb(251 251 253 / 0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,37 @@
+// Single source of truth for product facts and outbound links.
+// Facts mirror ../CLAUDE.md, ../README.md and ../docs/BLUEPRINT.md. Change them there first.
+
+const env = (value: string | undefined, fallback: string) =>
+  value && value.trim().length > 0 ? value.trim() : fallback;
+
+export const links = {
+  /** Polar.sh hosted checkout. Falls back to #pricing until alvin supplies the real URL. */
+  checkout: env(process.env.NEXT_PUBLIC_POLAR_CHECKOUT_URL, "#pricing"),
+  /** Notarized DMG. Falls back to #download until the release exists. */
+  download: env(process.env.NEXT_PUBLIC_DMG_DOWNLOAD_URL, "#download"),
+  site: env(process.env.NEXT_PUBLIC_SITE_URL, "https://redactsnap.app"),
+} as const;
+
+export const product = {
+  name: "RedactSnap",
+  tagline: "Screenshots that are safe to share, in one shortcut.",
+  shortcut: "⌘⇧X",
+  shortcutKeys: ["⌘", "⇧", "X"],
+  menuBarSymbol: "eye.slash.fill",
+  minMacOS: "macOS 13 Ventura",
+  minMacOSShort: "macOS 13+",
+  architectures: "Universal (Apple Silicon & Intel)",
+  trialRedactions: 20,
+  /** BLUEPRINT/README range is $12–15; final price not locked yet. */
+  price: { amount: 12, currency: "USD", label: "$12", note: "one-time" },
+  maxMacs: 3,
+  updates: "Free v1.x updates",
+  categories: [
+    "Email addresses",
+    "API keys & tokens",
+    "Phone numbers",
+    "Card numbers (Luhn-checked)",
+    "IPv4 addresses",
+  ],
+  hudAutoDismissSeconds: 8,
+} as const;

@@ -1,0 +1,135 @@
+# RedactSnap Web
+
+Situs landing + demo interaktif untuk **RedactSnap**, utilitas menu bar macOS yang otomatis memblur email, API key, nomor telepon, nomor kartu, dan IP di screenshot, 100% on-device. Tekan `⌘⇧X`, pilih area, tempel.
+
+Situs ini statis (tanpa server), terasa seperti app macOS native (glassmorphism Sonoma/Sequoia), dan menjual satu produk: **Lifetime License via Polar.sh** dengan trial 20 redaksi gratis.
+
+| | |
+|---|---|
+| Stack | Next.js 16 (App Router, `output: "export"`) · React 19 · TypeScript · Tailwind CSS 4 · Motion (`motion/react`, penerus framer-motion) |
+| Output | `out/` (HTML/CSS/JS statis), bisa di-host di Cloudflare Pages, Netlify, Vercel, GitHub Pages, S3 |
+| Aturan kerja | [`CLAUDE.md`](CLAUDE.md) (design tokens, arsitektur, performa, DoD) |
+| Fakta produk | [`src/lib/site.ts`](src/lib/site.ts), diturunkan dari `../README.md`, `../CLAUDE.md`, `../docs/BLUEPRINT.md` |
+
+Proyek Xcode di root tidak disentuh; semua ada di `web/`.
+
+---
+
+## Mulai cepat
+
+Prasyarat: Node.js ≥ 20.9 (diuji di 22), npm.
+
+```bash
+cd web
+npm install
+cp .env.example .env.local     # isi URL Polar & DMG (opsional untuk dev)
+npm run dev                    # http://localhost:3000
+```
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Server dev dengan hot reload |
+| `npm run build` | Static export ke `out/` |
+| `npm start` | Sajikan `out/` secara lokal (`npx serve out`) untuk uji produksi |
+| `npm run lint` | ESLint (config Next) |
+| `npm run typecheck` | `tsc --noEmit` |
+
+---
+
+## Environment variables (Polar.sh & DMG)
+
+Semua `NEXT_PUBLIC_*` di-inline **saat build**. Ganti nilainya → build ulang → deploy ulang `out/`.
+
+| Variabel | Isi | Fallback bila kosong |
+|---|---|---|
+| `NEXT_PUBLIC_POLAR_CHECKOUT_URL` | Link checkout Polar untuk produk Lifetime | `#pricing` |
+| `NEXT_PUBLIC_DMG_DOWNLOAD_URL` | URL langsung ke `RedactSnap-1.0.0.dmg` yang sudah notarized + stapled | `#download` |
+| `NEXT_PUBLIC_SITE_URL` | Domain kanonik (untuk OpenGraph, sitemap, canonical) | `https://redactsnap.app` (placeholder) |
+
+### Menyiapkan checkout Polar
+1. Di dashboard Polar: **Products → New product**, tipe **one-time**, harga sesuai `site.ts` (saat ini placeholder $12; rentang yang direncanakan $12–15).
+2. Tambahkan benefit **License Keys**: activation limit = 3 (sesuai klaim "up to 3 Macs"; sesuaikan bila berubah). Tanpa masa kedaluwarsa.
+3. **Checkout Links → Create** untuk produk itu, salin URL-nya ke `NEXT_PUBLIC_POLAR_CHECKOUT_URL`.
+4. Uji dulu di sandbox (`sandbox.polar.sh`) dengan link sandbox, lalu ganti ke link produksi sebelum rilis.
+5. App memvalidasi key lewat `POST https://api.polar.sh/v1/customer-portal/license-keys/activate` (lihat `../CLAUDE.md` §4). Situs tidak memanggil API Polar sama sekali; hanya mengarahkan ke checkout.
+
+### Hosting DMG
+Unggah DMG ke GitHub Releases, Cloudflare R2, atau S3, lalu isi `NEXT_PUBLIC_DMG_DOWNLOAD_URL`. Pastikan `spctl -a -vvv -t install` pada file yang diunduh menghasilkan `accepted, source=Notarized Developer ID`.
+
+---
+
+## Struktur
+
+```
+web/
+├── CLAUDE.md               # aturan eksekusi + design tokens + DoD
+├── README.md               # file ini + tracker
+├── .env.example
+├── next.config.ts          # output: "export", trailingSlash, images.unoptimized
+├── src/app/                # layout.tsx, page.tsx, globals.css (@theme tokens, utility glass)
+├── src/lib/                # site.ts (fakta + links), motion.ts (spring presets)
+└── src/components/         # ui/ · mockups/ · sections/
+```
+
+---
+
+## Active Milestone Tracker
+
+Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAUDE.md).
+
+### Phase 1: Scaffold ✅
+- [x] Baca `../CLAUDE.md`, `../README.md`, `../docs/BLUEPRINT.md`
+- [x] Next.js 16 static export + TypeScript + Tailwind 4 + Motion
+- [x] Design tokens di `globals.css` (`@theme`) + utility `glass` / `glass-thin` / `glass-thick`
+- [x] `src/lib/site.ts` (fakta produk + env links), `src/lib/motion.ts` (spring presets)
+- [x] `npm run build`, `lint`, `typecheck` hijau
+- [x] `CLAUDE.md` + `README.md`
+
+### M1: Project Setup, Apple Glassmorphism Design System, Navigation & Hero
+- [ ] Primitif `ui/`: Button, Kbd (keycap `⌘⇧X`), GlassPanel, SFIcon (`eye.slash.fill` + set dasar), Section, Eyebrow
+- [ ] Wallpaper gradien ambient (latar untuk material kaca)
+- [ ] `mockups/MenuBar`: menu bar macOS palsu + drop-down BLUEPRINT §3 yang bisa dibuka/ditutup
+- [ ] `sections/Nav`: glass-thin sticky, anchor ke Demo/Privacy/Pricing/FAQ, CTA kecil
+- [ ] `sections/Hero`: eyebrow, headline, subheadline, CTA "Download Free Trial · macOS 13+" & "Buy Lifetime License"
+- [ ] Mini-preview interaktif di hero (satu kotak blur yang bisa di-toggle)
+- [ ] Hapus `ScaffoldCheck`; DoD M1 lulus (375/768/1440px, CLS 0, keyboard)
+
+### M2: Scroll-Driven 4-Step Interactive Demo (VS Code-style sticky choreography + clickable HUD sandbox)
+- [ ] `lib/demo-data.ts`: token sensitif palsu + koordinat kotak
+- [ ] Mockup: Desktop, MacWindow (konten berisi email, `sk_test_…`, telepon, kartu, IP), Cursor
+- [ ] Kontainer sticky `400vh` + `useScroll`/`useTransform`/`useSpring`, panel teks per langkah
+- [ ] Langkah 1: keycap `⌘⇧X` + SelectionOverlay (dim 25%, crosshair, label W×H)
+- [ ] Langkah 2: kotak blur "Vision OCR" muncul berurutan di token sensitif
+- [ ] Langkah 3: QuickHUD non-activating; klik kotak = unblur/blur, header "N redacted · Copied ✓"
+- [ ] Langkah 4: drag-out kartu PNG ke composer Slack (+ Gmail opsional)
+- [ ] Fallback mobile & reduced-motion (4 kartu statis); DoD M2 lulus (tanpa long task > 50 ms)
+
+### M3: Privacy/Offline Architecture Bento Grid, Polar.sh Lifetime Pricing Section, FAQ & Footer
+- [ ] `sections/PrivacyBento`: diagram pipeline lokal + kartu bukti (0 network saat capture, no account/analytics, notarized & Hardened Runtime, hanya izin Screen Recording, verifikasi via LuLu/nettop)
+- [ ] `sections/Pricing`: satu kartu Lifetime (harga, 20 free redactions, one-time, up to 3 Macs, free v1.x updates), tombol ke Polar
+- [ ] `sections/FAQ`: `<details>` native (privasi, trial, aktivasi, ganti Mac, refund, macOS 13, Intel)
+- [ ] `sections/Footer` + anchor `#download`
+- [ ] DoD M3 lulus (klaim tertelusur ke README app, tanpa hardcode harga)
+
+### M4: Responsive Polish, SEO/OpenGraph Meta, Lighthouse Performance Audit & Production Static Build Verification
+- [ ] Audit responsif 320–1920px
+- [ ] Metadata lengkap, OpenGraph image 1200×630, Twitter card, `icon.svg`
+- [ ] `sitemap.ts`, `robots.ts`, JSON-LD `SoftwareApplication`
+- [ ] Lighthouse mobile: Perf ≥ 95, A11y/BP/SEO 100 (angka dicatat di log)
+- [ ] Build dengan env produksi, uji `out/` di host statis, 0 request pihak ketiga
+
+### Log
+| Milestone | Tanggal | JS first-load `/` | Catatan |
+|---|---|---|---|
+| Phase 1 | 2026-12-15 | – | Scaffold + docs. Next 16.5.1, React 19.3.1, Tailwind 4.3.3, motion 15.0.2 |
+| M1 | | | |
+| M2 | | | |
+| M3 | | | |
+| M4 | | | |
+
+### Input yang masih dibutuhkan dari alvin
+- [ ] Harga final ($12–15)
+- [ ] Activation limit Polar (brief web: 3 Mac)
+- [ ] `NEXT_PUBLIC_POLAR_CHECKOUT_URL`
+- [ ] `NEXT_PUBLIC_DMG_DOWNLOAD_URL` (setelah H4S2)
+- [ ] Domain (`NEXT_PUBLIC_SITE_URL`)
