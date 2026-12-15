@@ -34,4 +34,5 @@ export const product = {
     "IPv4 addresses",
   ],
   hudAutoDismissSeconds: 8,
+  dragTargets: "Slack, Chrome, Discord, WhatsApp or Finder",
 } as const;

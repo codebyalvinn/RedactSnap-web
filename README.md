@@ -95,14 +95,14 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [x] Hapus `ScaffoldCheck`; DoD M1 lulus (375/768/1440px, CLS 0, keyboard)
 
 ### M2: Scroll-Driven 4-Step Interactive Demo (VS Code-style sticky choreography + clickable HUD sandbox)
-- [ ] `lib/demo-data.ts`: token sensitif palsu + koordinat kotak
-- [ ] Mockup: Desktop, MacWindow (konten berisi email, `sk_test_…`, telepon, kartu, IP), Cursor
-- [ ] Kontainer sticky `400vh` + `useScroll`/`useTransform`/`useSpring`, panel teks per langkah
-- [ ] Langkah 1: keycap `⌘⇧X` + SelectionOverlay (dim 25%, crosshair, label W×H)
-- [ ] Langkah 2: kotak blur "Vision OCR" muncul berurutan di token sensitif
-- [ ] Langkah 3: QuickHUD non-activating; klik kotak = unblur/blur, header "N redacted · Copied ✓"
-- [ ] Langkah 4: drag-out kartu PNG ke composer Slack (+ Gmail opsional)
-- [ ] Fallback mobile & reduced-motion (4 kartu statis); DoD M2 lulus (tanpa long task > 50 ms)
+- [x] `lib/demo-data.ts`: token sensitif palsu + koordinat kotak
+- [x] Mockup: Desktop, MacWindow (konten berisi email, `sk_test_…`, telepon, kartu, IP), Cursor
+- [x] Kontainer sticky `400vh` + `useScroll`/`useTransform`/`useSpring`, panel teks per langkah
+- [x] Langkah 1: keycap `⌘⇧X` + SelectionOverlay (dim 25%, crosshair, label W×H)
+- [x] Langkah 2: kotak blur "Vision OCR" muncul berurutan di token sensitif
+- [x] Langkah 3: QuickHUD non-activating; klik kotak = unblur/blur, header "N redacted · Copied ✓"
+- [x] Langkah 4: drag-out kartu PNG ke composer Slack (Gmail opsional: tidak dibuat)
+- [x] Fallback mobile & reduced-motion (4 kartu statis); DoD M2 lulus (tanpa long task > 50 ms)
 
 ### M3: Privacy/Offline Architecture Bento Grid, Polar.sh Lifetime Pricing Section, FAQ & Footer
 - [ ] `sections/PrivacyBento`: diagram pipeline lokal + kartu bukti (0 network saat capture, no account/analytics, notarized & Hardened Runtime, hanya izin Screen Recording, verifikasi via LuLu/nettop)
@@ -123,7 +123,7 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 |---|---|---|---|
 | Phase 1 | 2026-12-15 | – | Scaffold + docs. Next 16.5.1, React 19.3.1, Tailwind 4.3.3, motion 15.0.2 |
 | M1 | 2026-12-15 | 153,8 KB gzip | DoD lulus: CLS 0 di 375/768/1440 (Chromium headless), menu via keyboard/Esc/klik luar. Perbaikan: CSS terkompilasi membuang `backdrop-filter` standar (kaca mati di Chrome/Firefox); fitur Motion di-lazy-load. Belum diuji di Safari/Firefox. |
-| M2 | | | |
+| M2 | 2026-12-15 | 168,2 KB gzip | DoD lulus di Chromium headless: 0 long task saat scroll 240 frame, CLS 0, state sama setelah scroll maju/mundur, toggle via keyboard & mouse, mobile/reduced-motion statis. Belum diuji di perangkat asli, Safari, Firefox. |
 | M3 | | | |
 | M4 | | | |
 

@@ -1,36 +1,32 @@
+import { RedactText } from "@/components/mockups/RedactText";
+
 type RedactBoxProps = {
   text: string;
   /** Accessible name of what is being redacted, e.g. "API key". */
   label: string;
   redacted: boolean;
-  onToggle?: () => void;
-  tabIndex?: number;
+  onToggle: () => void;
+  /** Plain (undetected) text shows its outline only on hover or focus. */
+  detected?: boolean;
 };
 
-/**
- * A detected token. Two stacked copies of the text (sharp and statically blurred) crossfade,
- * so the blur radius itself is never animated. Red outline = redacted, dashed grey = revealed.
- */
-export function RedactBox({ text, label, redacted, onToggle, tabIndex }: RedactBoxProps) {
+/** A clickable text box: red outline = redacted, dashed grey = revealed. */
+export function RedactBox({ text, label, redacted, onToggle, detected = true }: RedactBoxProps) {
+  const outline = redacted
+    ? "outline-redact outline-solid"
+    : detected
+      ? "outline-ink-3 outline-dashed"
+      : "outline-transparent outline-dashed hover:outline-ink-3";
   return (
     <button
       type="button"
       aria-pressed={redacted}
       aria-label={`Blur ${label}`}
       onClick={onToggle}
-      tabIndex={tabIndex}
-      className={`relative inline-block cursor-pointer whitespace-nowrap rounded-[4px] px-1 font-mono outline-[1.5px] ${
-        redacted ? "outline-redact outline-solid" : "outline-ink-3 outline-dashed"
-      }`}
+      className={`inline-block cursor-pointer whitespace-nowrap rounded-[4px] px-1 font-mono outline-[1.5px] ${outline}`}
     >
-      <span aria-hidden className={`transition-opacity ${redacted ? "opacity-0" : "opacity-100"}`}>
-        {text}
-      </span>
-      <span
-        aria-hidden
-        className={`absolute inset-0 px-1 blur-[5px] transition-opacity select-none ${redacted ? "opacity-100" : "opacity-0"}`}
-      >
-        {text}
+      <span aria-hidden>
+        <RedactText text={text} redacted={redacted} />
       </span>
     </button>
   );

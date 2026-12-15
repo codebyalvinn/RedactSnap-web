@@ -8,3 +8,33 @@ export const demoSecrets = {
   card: "4111 1111 1111 1111",
   ip: "203.0.113.42",
 } as const;
+
+export type DemoLine = {
+  id: string;
+  prefix: string;
+  text: string;
+  /** Accessible name of the token. */
+  label: string;
+  /** True when auto-detection would blur it. Plain lines can still be blurred by hand. */
+  detected: boolean;
+};
+
+export const demoLines: readonly DemoLine[] = [
+  { id: "email", prefix: "owner: ", text: demoSecrets.email, label: "email address", detected: true },
+  { id: "apiKey", prefix: "key: ", text: demoSecrets.apiKey, label: "API key", detected: true },
+  { id: "phone", prefix: "phone: ", text: demoSecrets.phone, label: "phone number", detected: true },
+  { id: "card", prefix: "card: ", text: demoSecrets.card, label: "card number", detected: true },
+  { id: "ip", prefix: "server: ", text: demoSecrets.ip, label: "IP address", detected: true },
+  { id: "status", prefix: "", text: "deploy finished", label: "status line", detected: false },
+];
+
+export type Redactions = Record<string, boolean>;
+
+export const initialRedactions: Redactions = Object.fromEntries(
+  demoLines.map((line) => [line.id, line.detected]),
+);
+
+/** Selection rectangle on the demo stage, in percent of the stage. */
+export const selection = { x0: 4, y0: 10, x1: 78, y1: 56 } as const;
+/** Size shown in the W × H label when the drag completes, in points. */
+export const selectionSize = { width: 472, height: 230 } as const;
