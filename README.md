@@ -86,13 +86,13 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [x] `CLAUDE.md` + `README.md`
 
 ### M1: Project Setup, Apple Glassmorphism Design System, Navigation & Hero
-- [ ] Primitif `ui/`: Button, Kbd (keycap `⌘⇧X`), GlassPanel, SFIcon (`eye.slash.fill` + set dasar), Section, Eyebrow
-- [ ] Wallpaper gradien ambient (latar untuk material kaca)
-- [ ] `mockups/MenuBar`: menu bar macOS palsu + drop-down BLUEPRINT §3 yang bisa dibuka/ditutup
-- [ ] `sections/Nav`: glass-thin sticky, anchor ke Demo/Privacy/Pricing/FAQ, CTA kecil
-- [ ] `sections/Hero`: eyebrow, headline, subheadline, CTA "Download Free Trial · macOS 13+" & "Buy Lifetime License"
-- [ ] Mini-preview interaktif di hero (satu kotak blur yang bisa di-toggle)
-- [ ] Hapus `ScaffoldCheck`; DoD M1 lulus (375/768/1440px, CLS 0, keyboard)
+- [x] Primitif `ui/`: Button, Kbd (keycap `⌘⇧X`), GlassPanel, SFIcon (`eye.slash.fill` + set dasar), Section, Eyebrow
+- [x] Wallpaper gradien ambient (latar untuk material kaca)
+- [x] `mockups/MenuBar`: menu bar macOS palsu + drop-down BLUEPRINT §3 yang bisa dibuka/ditutup
+- [x] `sections/Nav`: glass-thin sticky, anchor ke Demo/Privacy/Pricing/FAQ, CTA kecil
+- [x] `sections/Hero`: eyebrow, headline, subheadline, CTA "Download Free Trial · macOS 13+" & "Buy Lifetime License"
+- [x] Mini-preview interaktif di hero (satu kotak blur yang bisa di-toggle)
+- [x] Hapus `ScaffoldCheck`; DoD M1 lulus (375/768/1440px, CLS 0, keyboard)
 
 ### M2: Scroll-Driven 4-Step Interactive Demo (VS Code-style sticky choreography + clickable HUD sandbox)
 - [ ] `lib/demo-data.ts`: token sensitif palsu + koordinat kotak
@@ -122,7 +122,7 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 | Milestone | Tanggal | JS first-load `/` | Catatan |
 |---|---|---|---|
 | Phase 1 | 2026-12-15 | – | Scaffold + docs. Next 16.5.1, React 19.3.1, Tailwind 4.3.3, motion 15.0.2 |
-| M1 | | | |
+| M1 | 2026-12-15 | 153,8 KB gzip | DoD lulus: CLS 0 di 375/768/1440 (Chromium headless), menu via keyboard/Esc/klik luar. Perbaikan: CSS terkompilasi membuang `backdrop-filter` standar (kaca mati di Chrome/Firefox); fitur Motion di-lazy-load. Belum diuji di Safari/Firefox. |
 | M2 | | | |
 | M3 | | | |
 | M4 | | | |

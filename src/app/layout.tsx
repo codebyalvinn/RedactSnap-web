@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { MotionConfig } from "motion/react";
+import { MotionProvider } from "@/components/ui/MotionProvider";
 import { links, product } from "@/lib/site";
 import "./globals.css";
 
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full">
       <body className="min-h-full bg-canvas font-sans text-ink">
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
