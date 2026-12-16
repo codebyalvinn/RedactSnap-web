@@ -13,9 +13,9 @@
   --color-ink: #1d1d1f;
   --color-ink-2: #6e6e73;
   --color-ink-3: #86868b;
-  /* Accent: app blue (matches the app's Brand.swift) */
-  --color-accent: #3c85e2;
-  --color-accent-hover: #3577cc;
+  /* Accent: app blue (matches deepBlue in the app's Brand.swift; 4.99:1 on white) */
+  --color-accent: #2f6fc6;
+  --color-accent-hover: #285fab;
   /* Semantic (HUD states from BLUEPRINT §1/§5) */
   --color-redact: #ff3b30;
   --color-warn: #ff9f0a;
@@ -64,8 +64,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
-  ::selection { background: rgb(60 133 226 / 0.18); }
-  :focus-visible { outline: 3px solid rgb(60 133 226 / 0.5); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--color-accent) 60%, transparent); outline-offset: 2px; border-radius: 6px; }
 }
 
 /* Glass materials. Always use these utilities, never ad-hoc blur values.

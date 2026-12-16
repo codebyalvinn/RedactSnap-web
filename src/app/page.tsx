@@ -2,7 +2,9 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { CheckoutDialog } from "@/components/sections/CheckoutDialog";
 import { DetectionScan } from "@/components/sections/DetectionScan";
+import { Download } from "@/components/sections/Download";
 import { FAQ } from "@/components/sections/FAQ";
+import { Features } from "@/components/sections/Features";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -22,8 +24,10 @@ export default function Home() {
         <Hero />
         <ScrollDemo />
         <DetectionScan />
+        <Features />
         <PrivacyBento />
         <Pricing />
+        <Download />
         <FAQ />
       </main>
       <Footer />

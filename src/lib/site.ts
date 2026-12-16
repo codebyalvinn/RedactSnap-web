@@ -1,5 +1,5 @@
 // Single source of truth for product facts and outbound links.
-// Facts mirror ../CLAUDE.md, ../README.md and ../docs/BLUEPRINT.md. Change them there first.
+// Facts mirror ../RedactSnap/CLAUDE.md, ../RedactSnap/README.md and ../RedactSnap/docs/FEATURES.md. Change them there first.
 
 const env = (value: string | undefined, fallback: string) =>
   value && value.trim().length > 0 ? value.trim() : fallback;
@@ -10,9 +10,11 @@ export const links = {
     process.env.NEXT_PUBLIC_POLAR_CHECKOUT_URL,
     "https://buy.polar.sh/polar_cl_AgbkQiPqhvQhOnAIZLP9HMbtBb8Iyq4sPjWVD1PF41r",
   ),
-  /** Notarized DMG. Falls back to #download until the release exists. */
+  /** DMG of the current version (not notarized, see product.notarized). Falls back to #download until the release exists. */
   download: env(process.env.NEXT_PUBLIC_DMG_DOWNLOAD_URL, "#download"),
-  site: env(process.env.NEXT_PUBLIC_SITE_URL, "https://redactsnap.app"),
+  site: env(process.env.NEXT_PUBLIC_SITE_URL, "https://redactsnap.getnimbus.cloud"),
+  /** SHA-256 of the DMG. Empty until the release exists; the page then hides the row. */
+  sha256: env(process.env.NEXT_PUBLIC_DMG_SHA256, ""),
 } as const;
 
 /** False while a link is still the in-page fallback, so the page can say so instead of pretending. */
@@ -23,9 +25,16 @@ export const available = {
 
 export const product = {
   name: "RedactSnap",
+  version: "1.1.0",
+  /** True only once `spctl` reports "source=Notarized Developer ID" for the published DMG. */
+  notarized: false,
   tagline: "Screenshots that are safe to share, in one shortcut.",
   shortcut: "⌘⇧X",
   shortcutKeys: ["⌘", "⇧", "X"],
+  recallShortcut: "⌥⌘X",
+  recallShortcutKeys: ["⌥", "⌘", "X"],
+  /** Where the license field lives in the app. */
+  licenseMenuPath: "menu › Enter License Key…",
   menuBarIcon: "/brand/menubar-template.svg",
   minMacOS: "macOS 13 Ventura",
   minMacOSShort: "macOS 13+",
@@ -46,4 +55,53 @@ export const product = {
   ],
   hudAutoDismissSeconds: 8,
   dragTargets: "Slack, Chrome, Discord, WhatsApp or Finder",
+} as const;
+
+/** Everything beyond the main shortcut except the editor. */
+export const features: readonly { name: string; keys?: readonly string[]; body: string }[] = [
+  {
+    name: "Snap Shelf",
+    body: "Click the menu bar icon to see your recent redacted snaps. Click one to copy it again, or drag it into another app. Open at Login is optional.",
+  },
+  {
+    name: "Recall HUD",
+    keys: product.recallShortcutKeys,
+    body: "Brings back your last snap from any app. Use the arrow keys to step through the ones before it.",
+  },
+];
+
+export const editorTools = {
+  keys: ["E"],
+  body: "Press E on a snap in the shelf or the Recall HUD, or use the Edit button. Everything can be undone.",
+  tools: [
+    { name: "Crop", body: "Cut away what nobody needs to see." },
+    { name: "Blur, Pixelate, Solid Bar", body: "Draw a box over anything detection missed." },
+    { name: "Privacy pen", body: "Paint over shapes a box can’t follow." },
+    { name: "Redact text", body: "Select recognized words to cover them." },
+    { name: "Copy text", body: "Copy the text in the image. Redacted words are left out." },
+    { name: "Annotate", body: "Pen, marker, arrow, outline box and highlight in five colors." },
+    { name: "Color picker", body: "Copy any pixel as HEX or RGB." },
+    { name: "Zoom", body: "From fit to 800% for small details." },
+  ],
+} as const;
+
+/** Local history, from the app's SnapHistory and SnapRetention. */
+export const history = {
+  encryption: "AES-256-GCM",
+  defaultRetention: "1 hour",
+} as const;
+
+/**
+ * Opening a build that is not notarized. Steps 1–3 were checked on macOS 26.2 with an app signed the
+ * same way; step 4 comes from Apple's guide. Do not add wording for versions nobody has checked.
+ */
+export const firstLaunch = {
+  testedOn: "macOS 26.2",
+  appleGuide: "https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac",
+  steps: [
+    `Drag ${product.name} to Applications and double-click it. macOS says “${product.name}” Not Opened. Click Done.`,
+    "Open System Settings › Privacy & Security and scroll down to Security.",
+    `Next to “${product.name}” was blocked to protect your Mac, click Open Anyway. The button stays for about an hour after you try to open the app.`,
+    "Confirm, and enter your Mac password if asked.",
+  ],
 } as const;

@@ -9,9 +9,9 @@ Situs ini statis (tanpa server), terasa seperti app macOS native (glassmorphism 
 | Stack | Next.js 16 (App Router, `output: "export"`) · React 19 · TypeScript · Tailwind CSS 4 · Motion (`motion/react`, penerus framer-motion) |
 | Output | `out/` (HTML/CSS/JS statis), bisa di-host di Cloudflare Pages, Netlify, Vercel, GitHub Pages, S3 |
 | Aturan kerja | [`CLAUDE.md`](CLAUDE.md) (design tokens, arsitektur, performa, DoD) |
-| Fakta produk | [`src/lib/site.ts`](src/lib/site.ts), diturunkan dari `../README.md`, `../CLAUDE.md`, `../docs/BLUEPRINT.md` |
+| Fakta produk | [`src/lib/site.ts`](src/lib/site.ts), diturunkan dari `../RedactSnap/README.md`, `../RedactSnap/CLAUDE.md`, `../RedactSnap/docs/FEATURES.md` |
 
-Proyek Xcode di root tidak disentuh; semua ada di `web/`.
+Proyek app ada di `../RedactSnap` dan hanya dibaca dari sini.
 
 ---
 
@@ -43,18 +43,19 @@ Semua `NEXT_PUBLIC_*` di-inline **saat build**. Ganti nilainya → build ulang �
 | Variabel | Isi | Fallback bila kosong |
 |---|---|---|
 | `NEXT_PUBLIC_POLAR_CHECKOUT_URL` | Link checkout Polar untuk produk Lifetime | `#pricing` |
-| `NEXT_PUBLIC_DMG_DOWNLOAD_URL` | URL langsung ke `RedactSnap-1.0.0.dmg` yang sudah notarized + stapled | `#download` |
-| `NEXT_PUBLIC_SITE_URL` | Domain kanonik (untuk OpenGraph, sitemap, canonical) | `https://redactsnap.app` (placeholder) |
+| `NEXT_PUBLIC_DMG_DOWNLOAD_URL` | URL langsung ke `RedactSnap-1.1.0.dmg` (belum notarized) | `#download` |
+| `NEXT_PUBLIC_DMG_SHA256` | SHA-256 DMG, tampil di section Download | baris disembunyikan |
+| `NEXT_PUBLIC_SITE_URL` | Domain kanonik (untuk OpenGraph, sitemap, canonical) | `https://redactsnap.getnimbus.cloud` (situs live) |
 
 ### Menyiapkan checkout Polar
 1. Di dashboard Polar: **Products → New product**, tipe **one-time**, harga sesuai `site.ts` (harga final $9.99).
 2. Tambahkan benefit **License Keys**: activation limit = 3 (sesuai klaim "up to 3 Macs"; sesuaikan bila berubah). Tanpa masa kedaluwarsa.
 3. **Checkout Links → Create** untuk produk itu, salin URL-nya ke `NEXT_PUBLIC_POLAR_CHECKOUT_URL`.
 4. Uji dulu di sandbox (`sandbox.polar.sh`) dengan link sandbox, lalu ganti ke link produksi sebelum rilis.
-5. App memvalidasi key lewat `POST https://api.polar.sh/v1/customer-portal/license-keys/activate` (lihat `../CLAUDE.md` §4). Situs tidak memanggil API Polar sama sekali; hanya mengarahkan ke checkout.
+5. App memvalidasi key lewat `POST https://api.polar.sh/v1/customer-portal/license-keys/activate` (lihat `../RedactSnap/CLAUDE.md` §4). Situs tidak memanggil API Polar sama sekali; hanya mengarahkan ke checkout.
 
 ### Hosting DMG
-Unggah DMG ke GitHub Releases, Cloudflare R2, atau S3, lalu isi `NEXT_PUBLIC_DMG_DOWNLOAD_URL`. Pastikan `spctl -a -vvv -t install` pada file yang diunduh menghasilkan `accepted, source=Notarized Developer ID`.
+Unggah DMG ke GitHub Releases, Cloudflare R2, atau S3, lalu isi `NEXT_PUBLIC_DMG_DOWNLOAD_URL`. Isi juga `NEXT_PUBLIC_DMG_SHA256` (`shasum -a 256 RedactSnap-1.1.0.dmg`). DMG belum notarized: `spctl` menolaknya, dan section Download menjelaskan Open Anyway. `product.notarized` di `site.ts` baru boleh `true` bila `spctl` menghasilkan `source=Notarized Developer ID`.
 
 ---
 
@@ -118,6 +119,11 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [x] Lighthouse mobile: Perf ≥ 95, A11y/BP/SEO 100 (angka dicatat di log)
 - [ ] Build dengan env produksi, uji `out/` di host statis, 0 request pihak ketiga (**sebagian:** host statis & 0 pihak ketiga lulus; build dengan URL produksi asli menunggu URL)
 
+### M5: Selaras v1.1 (H6S4a–c)
+- [x] H6S4a: fakta, copy, warna, halaman Download (menunggu persetujuan alvin)
+- [ ] H6S4b: demo v1.1 (A0–A6 di `../RedactSnap/docs/WEB-ANIMATION-PROMPT.md`)
+- [ ] H6S4c: Polar sandbox, SEO, Lighthouse
+
 ### Log
 | Milestone | Tanggal | JS first-load `/` | Catatan |
 |---|---|---|---|
@@ -126,12 +132,13 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 | M2 | 2026-12-15 | 168,2 KB gzip | DoD lulus di Chromium headless: 0 long task saat scroll 240 frame, CLS 0, state sama setelah scroll maju/mundur, toggle via keyboard & mouse, mobile/reduced-motion statis. Belum diuji di perangkat asli, Safari, Firefox. |
 | M3 | 2026-12-15 | 168,3 KB gzip | DoD lulus: klaim privasi dari README app, FAQ terbuka tanpa JS, tanpa hardcode harga/trial/jumlah Mac. FAQ refund & pindah Mac sengaja tidak dibuat (belum ada kebijakan). |
 | M4 | 2026-12-15 | 168,8 KB gzip, `out/` 1005 KB | Lighthouse 12 (`serve`, Chromium headless): **mobile 99 / 100 / 100 / 100** (LCP 2,2 dtk, CLS 0, TBT 40 ms), **desktop 100 / 100 / 100 / 100** (LCP 0,5 dtk). 320–1920px tanpa overflow, tanpa 404, hanya origin sendiri. **Belum tercapai:** LCP mobile < 1,8 dtk (§4); DoD "URL produksi asli" (mekanisme env sudah diuji dengan URL contoh). |
+| H6S4a | 2026-12-16 | 178,2 KB gzip (cara ukur sekarang: semua skrip di `index.html` kecuali nomodule; sebelum perubahan juga 178,2), `out/` ±1,9 MB | Fakta v1.1 di `site.ts`, section Features dan Download, klaim notarized dihapus, biru `#2F6FC6`. Audit: `docs/AUDIT-H6S4a.md`. 320/375/768/1440 tanpa overflow, CLS ≤ 0,0006, 0 request pihak ketiga saat load, 0 error. **Anggaran JS (180) dan `out/` (2 MB) hampir habis sebelum H6S4b.** |
 
 ### Input yang masih dibutuhkan dari alvin
 - [x] Harga final $9.99 (2026-12-15)
-- [ ] Activation limit Polar (brief web: 3 Mac)
-- [ ] `NEXT_PUBLIC_POLAR_CHECKOUT_URL`
-- [ ] `NEXT_PUBLIC_DMG_DOWNLOAD_URL` (setelah H4S2)
-- [ ] Domain (`NEXT_PUBLIC_SITE_URL`)
+- [x] Activation limit Polar: 3 Mac (2026-12-16)
+- [x] `NEXT_PUBLIC_POLAR_CHECKOUT_URL` (link produksi jadi nilai bawaan di `site.ts`)
+- [ ] `NEXT_PUBLIC_DMG_DOWNLOAD_URL` dan `NEXT_PUBLIC_DMG_SHA256` (setelah H6S5)
+- [ ] Domain final (bawaan sekarang: situs live `redactsnap.getnimbus.cloud`)
 - [ ] Kebijakan refund dan pindah Mac (belum ada di FAQ)
 - [ ] Konfirmasi "Free v1.x updates" (diklaim situs, belum ada di dokumen app)

@@ -1,7 +1,7 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { SFIcon } from "@/components/ui/SFIcon";
-import { product } from "@/lib/site";
+import { history, product } from "@/lib/site";
 
 const questions = [
   {
@@ -9,8 +9,16 @@ const questions = [
     a: "No. Text recognition runs on your Mac with Apple Vision, and there is no server to upload to.",
   },
   {
+    q: "Does it keep my screenshots?",
+    a: `Only the redacted results, encrypted on your Mac, for ${history.defaultRetention} by default. You can pick a different time or turn history off.`,
+  },
+  {
     q: "What does it detect?",
-    a: `${product.categories.join(", ")}. Text recognition is set up for English. Detection is automatic but not infallible, so check the preview before you share. You can click any line to blur it.`,
+    a: `${product.categories.join(", ")}. Text recognition is set up for English. Detection is automatic but not infallible, so check the preview before you share. You can click any line to blur it, or open the editor and cover anything else by hand.`,
+  },
+  {
+    q: "What if it can’t read the text?",
+    a: "Then nothing is copied, so an unredacted image never lands on your clipboard by accident. The preview says so and offers the editor, where you can cover things yourself.",
   },
   {
     q: "How does the free trial work?",
@@ -18,7 +26,7 @@ const questions = [
   },
   {
     q: "How do I activate?",
-    a: `Choose Enter License Key… from the menu bar, paste the key from your purchase email and press Activate. That sends one request with your key and your Mac’s name. After that the app stays offline.`,
+    a: `Click the menu bar icon, choose ${product.licenseMenuPath}, paste your key and press Activate. That sends one request with your key and your Mac’s name. After that the app stays offline.`,
   },
   {
     q: "How many Macs can I use it on?",
@@ -31,6 +39,10 @@ const questions = [
   {
     q: "Does it run on Intel Macs?",
     a: `Yes. It is a ${product.architectures} app.`,
+  },
+  {
+    q: "Why does macOS block the app at first?",
+    a: `${product.name} isn’t notarized by Apple, so macOS refuses to open it until you allow it in System Settings. The Download section lists the steps.`,
   },
   {
     q: "Which permissions does it need?",

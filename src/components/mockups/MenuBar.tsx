@@ -88,6 +88,10 @@ export function MenuBar({ onRedact }: { onRedact: () => void }) {
                       <span>{product.shortcut}</span>
                     </button>
                   </li>
+                  <li className={row}>
+                    <span>Open Recall HUD</span>
+                    <span className="text-ink-2">{product.recallShortcut}</span>
+                  </li>
                   <li aria-hidden className="mx-3 my-1 h-px bg-hairline-strong" />
                   <li className={`${row} text-ink-2`}>
                     Trial: {product.trialRedactions} of {product.trialRedactions} left

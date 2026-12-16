@@ -2,7 +2,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Kbd } from "@/components/ui/Kbd";
 import { Section } from "@/components/ui/Section";
 import { SFIcon, type SFIconName } from "@/components/ui/SFIcon";
-import { product } from "@/lib/site";
+import { history, product } from "@/lib/site";
 
 // Every statement here traces to "Arsitektur privasi" in the app README. Do not add claims.
 const pipeline = [
@@ -22,9 +22,9 @@ const cards: { icon: SFIconName; title: string; body: string; wide?: boolean }[]
     wide: true,
   },
   { icon: "person.slash", title: "No account. No analytics.", body: "No analytics SDK, no third-party crash reporter, no phoning home." },
-  { icon: "checkmark.shield", title: "Notarized & Hardened Runtime", body: `Signed and checked by Apple. ${product.architectures}, ${product.minMacOSShort}.` },
+  { icon: "checkmark.shield", title: "Hardened Runtime, no entitlements", body: "The app is signed, runs with Apple’s Hardened Runtime and asks for no special entitlements. It isn’t notarized, so macOS asks you to confirm the first launch." },
   { icon: "lock.fill", title: "Only Screen Recording permission", body: "No Accessibility access, no Full Disk Access, no incoming network connections." },
-  { icon: "rectangle.dashed", title: "Nothing is kept", body: "Images live in RAM while the preview is open. A temporary PNG exists only for drag-out and is cleaned up." },
+  { icon: "rectangle.dashed", title: "Local history, encrypted", body: `Snap Shelf keeps redacted results only, encrypted with ${history.encryption} and a key in your Mac’s Keychain. They delete themselves after ${history.defaultRetention} unless you change it, and you can turn history off. The original is never written to disk.` },
 ];
 
 export function PrivacyBento() {

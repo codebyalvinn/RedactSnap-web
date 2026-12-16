@@ -5,7 +5,7 @@ Anda adalah engineer frontend tunggal untuk situs landing RedactSnap di folder `
 Sumber kebenaran, urut prioritas:
 1. File ini (aturan, token desain, DoD)
 2. `web/README.md` (Active Milestone Tracker)
-3. Fakta produk: `../CLAUDE.md`, `../README.md`, `../docs/BLUEPRINT.md`. Situs **tidak boleh** mengklaim fitur yang tidak ada di sana.
+3. Fakta produk: `../RedactSnap/CLAUDE.md`, `../RedactSnap/README.md`, `../RedactSnap/docs/FEATURES.md`, `../RedactSnap/docs/BLUEPRINT.md`. Situs **tidak boleh** mengklaim fitur yang tidak ada di sana.
 
 > **Next.js 16 berbeda dari data latih Anda.** Sebelum memakai API Next yang tidak ada di file ini, baca `node_modules/next/dist/docs/` (lihat `AGENTS.md`). `cacheComponents` dan `partialPrefetching` **tidak didukung** oleh static export, jadi harus tetap mati.
 
@@ -13,9 +13,10 @@ Sumber kebenaran, urut prioritas:
 
 ## 0. Aturan wajib (non-negotiable)
 
-1. **Jangan sentuh proyek Xcode.** Semua kerja di `web/`. File di luar `web/` hanya dibaca.
+1. **Jangan sentuh proyek app.** Semua kerja di `web/`; folder `../RedactSnap` hanya dibaca.
 2. **Fakta produk hanya dari `src/lib/site.ts`.** Shortcut, harga, trial, versi macOS, kategori deteksi, jumlah Mac: jangan di-hardcode di komponen. Jika fakta berubah, ubah dokumen sumber di root dulu, lalu `site.ts`.
-3. **Klaim yang boleh ditulis** (sesuai README/BLUEPRINT): OCR on-device via Apple Vision; nol telemetri; nol server; satu-satunya request jaringan = aktivasi lisensi saat tombol Activate ditekan; hanya izin Screen Recording; notarized + Hardened Runtime; Universal Binary; macOS 13+; 20 redaksi gratis; bayar sekali via Polar. **Dilarang**: Pixelate/Solid Bar, shortcut kustom, deteksi wajah, bahasa OCR selain Inggris, auto-update, "AI", testimoni/angka unduhan palsu, logo pelanggan palsu.
+3. **Klaim yang boleh ditulis (v1.1, amandemen 2026-12-16):** auto-blur ⌘⇧X untuk 5 kategori (email, API key/token, telepon, kartu lolos Luhn, IPv4) dengan OCR on-device Apple Vision; Quick HUD (klik untuk blur/unblur, drag-out); Snap Shelf (riwayat terenkripsi lokal) dan Recall HUD ⌥⌘X; Editor: crop, Blur/Pixelate/Solid Bar manual, pena privasi, Sensor Teks, salin teks tanpa teks tersensor, anotasi (pena, marker, panah, kotak, sorot), color picker, zoom; Open at Login (opt-in); nol telemetri, nol server, satu-satunya request jaringan = aktivasi lisensi saat Activate ditekan; hanya izin Screen Recording; Universal Binary; macOS 13+; 20 redaksi gratis; $9.99 sekali bayar via Polar. "Hardened Runtime" hanya bila `codesign -dv` pada build rilis menunjukkan flag runtime.
+   **Dilarang:** "notarized", "verified by Apple", "no security warning" (DMG belum notarized; lihat `site.ts` `notarized`), pin to screen, teks label, nomor langkah, scroll capture, export ke file, shortcut kustom, deteksi wajah, OCR selain Inggris, auto-update, "AI", testimoni/angka unduhan palsu, logo pelanggan palsu.
 4. **Link eksternal hanya lewat `links` di `src/lib/site.ts`** (env `NEXT_PUBLIC_POLAR_CHECKOUT_URL`, `NEXT_PUBLIC_DMG_DOWNLOAD_URL`, `NEXT_PUBLIC_SITE_URL`). Jangan mengarang URL checkout atau DMG.
 5. **Nol dependensi baru** tanpa izin user. Yang diizinkan: `next`, `react`, `react-dom`, `motion`, `tailwindcss`. Ikon = SVG inline buatan sendiri (gaya SF Symbols), bukan paket ikon. Jangan memakai font SF Pro sebagai file web (lisensi Apple); pakai system font stack.
 6. **Nol pihak ketiga di runtime**: tanpa analytics, tanpa Google Fonts, tanpa CDN, tanpa embed. Situs yang menjual "zero telemetry" tidak boleh punya tracker.
@@ -51,8 +52,7 @@ Pakai kelas Tailwind dari token. **Dilarang** hex/rgba/px acak di komponen, kecu
 | `ink` | `#1D1D1F` | Teks utama |
 | `ink-2` | `#6E6E73` | Teks sekunder |
 | `ink-3` | `#86868B` | Caption, label kecil |
-| `accent` / `accent-hover` | `#0071E3` / `#0077ED` | CTA utama, link |
-| `indigo` | `#5E5CE6` | Aksen sekunder, gradien ambient |
+| `accent` / `accent-hover` | `#2F6FC6` / `#285FAB` | CTA utama, link. Sama dengan `deepBlue` di `Brand.swift`; 4,99:1 di putih (usulan U1, disetujui alvin 2026-12-16; menggantikan `#3C85E2` dari amandemen W3, yang tetap dipakai logo) |
 | `redact` | `#FF3B30` | Outline kotak blur aktif (BLUEPRINT §1: merah 1,5 pt) |
 | `warn` | `#FF9F0A` | State OCR gagal (outline oranye) |
 | `ok` | `#34C759` | "Copied ✓" |
@@ -178,7 +178,7 @@ DoD kumulatif untuk setiap milestone: `npm run build` + `lint` + `typecheck` hij
 ### M3: Privacy bento, Pricing Polar, FAQ & Footer
 **Kerjakan:** `sections/PrivacyBento` (diagram pipeline lokal `⌘⇧X → ScreenCaptureKit → Vision OCR → Regex+Luhn → CoreImage blur → Clipboard`, kartu "0 network requests during capture", "No account · No analytics", "Notarized & Hardened Runtime", "Only Screen Recording permission", "Verify with LuLu / nettop"); `sections/Pricing` (satu kartu Lifetime: harga dari `site.ts`, 20 free redactions, one-time, up to 3 Macs, free v1.x updates, tombol ke `links.checkout`, catatan "Payments by Polar (Merchant of Record)"); `sections/FAQ` (`<details>` native, animasi tinggi via grid-rows trick, bukan JS); `sections/Footer` (anchor `#download`, privacy statement, © 2026).
 **DoD:**
-- [ ] Setiap klaim privasi bisa ditelusuri ke kalimat di `../README.md` §Arsitektur privasi.
+- [ ] Setiap klaim privasi bisa ditelusuri ke kalimat di `../RedactSnap/README.md` §Arsitektur privasi.
 - [ ] FAQ bisa dibuka tanpa JS (progressive enhancement).
 - [ ] Harga, jumlah Mac, trial dibaca dari `site.ts` (grep: tidak ada `$12`/`20 free` hardcode di komponen).
 
@@ -189,6 +189,13 @@ DoD kumulatif untuk setiap milestone: `npm run build` + `lint` + `typecheck` hij
 - [ ] `out/` bisa disajikan dari host statis mana pun (`npm start`), semua link anchor dan aset jalan, tanpa 404 di console.
 - [ ] Build dengan env produksi asli: tombol mengarah ke URL Polar & DMG yang benar.
 - [ ] Tidak ada request jaringan pihak ketiga (DevTools Network: hanya origin sendiri).
+
+### M5: Selaras v1.1 (Hari 6, H6S4a–c; prompt di `../RedactSnap/docs/NEXT-PROMPT.md` Fase 4)
+Pertahankan UI dan integrasi Polar yang sudah ada; perbaiki, jangan membangun ulang.
+- **H6S4a Fakta & copy:** `site.ts` (versi 1.1.0, fitur, pintasan ⌘⇧X/⌥⌘X/E, alat editor, `notarized: false`); audit klaim per section; warna/logo; halaman Download jujur (langkah Open Anyway yang diverifikasi, versi macOS yang diuji, SHA-256 opsional lewat `NEXT_PUBLIC_DMG_SHA256`); FAQ. DoD: grep klaim terlarang bersih, build/lint/typecheck hijau.
+- **H6S4b Demo v1.1:** 6 langkah (seleksi → auto-blur → Quick HUD interaktif → Snap Shelf + Genie → Recall → Editor sandbox); hanya transform/opacity; fallback mobile/reduced-motion. DoD: tanpa long task > 50 ms, keyboard + `aria-pressed`, 375/768/1440, CLS 0.
+- **H6S4c Polar & kualitas:** alur sandbox end-to-end (checkout → key → aktivasi app sandbox → limit), checklist uji produksi untuk alvin (tanpa pembelian nyata oleh agen); SEO/OG/JSON-LD (`softwareVersion` 1.1.0, harga 9.99 USD); Lighthouse mobile Perf ≥ 95, A11y/BP/SEO 100; 0 request pihak ketiga; tanpa deploy.
+Commit: `H6S4a:` / `H6S4b:` / `H6S4c:`.
 
 ---
 
@@ -204,7 +211,9 @@ DoD kumulatif untuk setiap milestone: `npm run build` + `lint` + `typecheck` hij
 ---
 
 ## 7. Celah & asumsi yang diketahui (jangan menebak)
-- `Resources/Assets.xcassets` belum ada (app belum di-scaffold). Ikon app = placeholder; situs memakai glyph `eye.slash.fill` buatan SVG sampai AppIcon final ada.
-- Harga final belum dikunci (rentang $12–15). `site.ts` memakai $12 sebagai placeholder.
-- "Up to 3 Macs" berasal dari brief web, belum tertulis di dokumen app. Harus disamakan dengan activation limit di produk Polar sebelum rilis.
-- Polar checkout URL, URL DMG, dan domain belum ada. Fallback anchor aktif sampai env diisi.
+- AppIcon final (lines4) sudah ada di app dan di `public/brand/`. Jangan lagi memakai glyph `eye.slash.fill` sebagai logo.
+- Harga final $9.99 (alvin, 2026-12-15). Checkout Polar produksi ada di `site.ts`.
+- URL DMG belum ada; fallback anchor aktif sampai env diisi.
+- DMG belum notarized (tidak ada Developer ID). Halaman Download wajib menjelaskan Open Anyway; tidak boleh ada klaim notarized sampai `spctl` menghasilkan `source=Notarized Developer ID`.
+- Situs live saat ini: https://redactsnap.getnimbus.cloud/ (cek `NEXT_PUBLIC_SITE_URL` sama dengan domain yang dipakai alvin).
+- Jumlah Mac per lisensi = 3, dikonfirmasi alvin 2026-12-16, sama dengan activation limit di Polar.

@@ -5,8 +5,8 @@
 - Composer Gmail di langkah 4 (opsional di M2).
 
 ## Syarat sebelum situs tayang
-- App harus sudah notarized + stapled (H4S3): situs mengklaim "Notarized".
-- Konfirmasi harga final, activation limit Polar (situs: 3 Mac), dan "Free v1.x updates" (belum ada di dokumen app).
+- Situs menyebut versi 1.1.0: tayangkan bersamaan dengan DMG 1.1.0 (H6S5).
+- Konfirmasi "Free v1.x updates" (belum ada di dokumen app).
 
 ## Pembayaran (2026-12-15)
 - Harga final $9.99 (site.ts); pastikan produk Polar memakai harga yang sama.

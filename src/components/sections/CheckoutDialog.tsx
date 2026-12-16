@@ -106,7 +106,7 @@ export function CheckoutDialog() {
             Share screenshots. Not secrets.
           </h2>
           <p className="mt-3 hidden max-w-[28ch] text-callout text-white/60 md:block">
-            One license, yours for good. Works offline and keeps every screenshot on your Mac.
+            One license, yours for good. Works offline once activated and keeps every screenshot on your Mac.
           </p>
           <Glow />
         </section>
@@ -223,7 +223,7 @@ export function CheckoutDialog() {
               <SFIcon name="checkmark.shield" className="mt-0.5 size-5 shrink-0 text-ok" />
               <p className="text-callout text-ink-2">
                 <span className="font-semibold text-ink">Your license key</span> is on the next screen. Copy it, then
-                choose <span className="font-semibold text-ink">Enter License Key…</span> from the menu bar icon.
+                click the menu bar icon and choose <span className="font-semibold text-ink">{product.licenseMenuPath}</span>
               </p>
             </div>
             <button

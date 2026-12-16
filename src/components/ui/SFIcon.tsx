@@ -1,12 +1,5 @@
 /** Hand-drawn SF Symbols-style icons (no icon package, no Apple assets). */
 const paths = {
-  "eye.slash.fill": (
-    <>
-      <path d="M12 5.5c4.6 0 8.2 2.9 9.8 6.5a11 11 0 0 1-3.1 4.1l-3.2-3.2a3.6 3.6 0 0 0-4.4-4.4L8.8 6.2A10.5 10.5 0 0 1 12 5.5Z" />
-      <path d="M5.3 7.9 8.6 11.2a3.6 3.6 0 0 0 4.2 4.2l2.4 2.4c-1 .4-2.1.7-3.2.7-4.6 0-8.2-2.9-9.8-6.5a11 11 0 0 1 3.1-4.1Z" />
-      <path d="M4 3.2 20.8 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </>
-  ),
   checkmark: <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />,
   xmark: <path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />,
   plus: <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />,

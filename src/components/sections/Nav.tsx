@@ -5,6 +5,7 @@ import { links, product } from "@/lib/site";
 const anchors = [
   { href: "#demo", label: "Demo" },
   { href: "#detect", label: "Detection" },
+  { href: "#features", label: "Features" },
   { href: "#privacy", label: "Privacy" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },

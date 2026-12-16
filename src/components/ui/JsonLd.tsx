@@ -8,6 +8,7 @@ export function JsonLd() {
     name: product.name,
     description: product.tagline,
     url: new URL("/", links.site).toString(),
+    softwareVersion: product.version,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: `${product.minMacOS} or later`,
     offers: { "@type": "Offer", price: product.price.amount, priceCurrency: product.price.currency },
