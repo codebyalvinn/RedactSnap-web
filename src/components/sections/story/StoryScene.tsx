@@ -1,17 +1,21 @@
 "use client";
 
 import type { MotionValue } from "motion/react";
-import { createContext, useContext, useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef } from "react";
 import { useSceneProgress } from "@/lib/scroll/useSceneProgress";
+import type { StoryMode } from "@/lib/scroll/useStoryMode";
 
-const SceneContext = createContext<MotionValue<number> | null>(null);
+const SceneContext = createContext<{ p: MotionValue<number>; mode: StoryMode | null } | null>(null);
+
+function useSceneContext() {
+  const scene = useContext(SceneContext);
+  if (!scene) throw new Error("useScene needs a StoryScene above it");
+  return scene;
+}
 
 /** Progress of the surrounding StoryScene. */
-export function useScene() {
-  const p = useContext(SceneContext);
-  if (!p) throw new Error("useScene needs a StoryScene above it");
-  return p;
-}
+export const useScene = () => useSceneContext().p;
+export const useSceneMode = () => useSceneContext().mode;
 
 type StorySceneProps = {
   id: string;
@@ -27,7 +31,8 @@ type StorySceneProps = {
  */
 export function StoryScene({ id, pin, className = "", children }: StorySceneProps) {
   const ref = useRef<HTMLElement>(null);
-  const { p, live } = useSceneProgress(ref);
+  const { p, live, mode } = useSceneProgress(ref);
+  const scene = useMemo(() => ({ p, mode }), [p, mode]);
 
   // While a scene is on screen the ambient background holds still (globals.css), to spare the GPU.
   useEffect(() => {
@@ -57,7 +62,7 @@ export function StoryScene({ id, pin, className = "", children }: StorySceneProp
       className="scene relative story:h-(--pin-short) story-full:h-(--pin)"
     >
       <div className={`story:sticky story:top-0 story:h-svh story:overflow-hidden ${className}`}>
-        <SceneContext value={p}>{children}</SceneContext>
+        <SceneContext value={scene}>{children}</SceneContext>
       </div>
     </section>
   );

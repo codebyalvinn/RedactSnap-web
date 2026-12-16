@@ -7,7 +7,7 @@ import { scrollSpring } from "@/lib/motion";
 import { useStoryMode } from "@/lib/scroll/useStoryMode";
 
 /**
- * Smoothed 0 → 1 progress of a pinned scene. In static mode it rests at 1, so a scene’s last frame
+ * Smoothed 0 → 1 progress of a pinned scene. Outside pinned modes it rests at 1, so a scene’s last frame
  * is also its reduced-motion, mobile and server-rendered frame.
  * `live` turns true once Motion drives the styles; until then CSS holds the opening frame.
  */
@@ -34,7 +34,7 @@ export function useSceneProgress(target: RefObject<HTMLElement | null>) {
     // Motion’s renderer mounts with the markup’s values (p = 1) and writes only later changes, so a
     // value set before it existed never reaches the page. Replay 1 → current, a step per frame, and
     // hand over once the current frame is written. CSS covers the opening frame until then.
-    const steps = [() => p.set(1), () => p.set(pinned ? smooth.get() : 1), () => {}, () => setLive(true)];
+    const steps = pinned ? [() => p.set(1), () => p.set(smooth.get()), () => {}, () => setLive(true)] : [() => setLive(true)];
     const run = () => {
       steps.shift()?.();
       if (steps.length) frame = requestAnimationFrame(run);
@@ -48,5 +48,5 @@ export function useSceneProgress(target: RefObject<HTMLElement | null>) {
     };
   }, [pinned, p, smooth]);
 
-  return { p, live };
+  return { p, live, mode };
 }

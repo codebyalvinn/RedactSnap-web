@@ -55,6 +55,8 @@ export function CheckoutDialog() {
       setPaidAt(null);
       ref.current?.showModal();
     };
+    // The first press is what mounted this component (CheckoutLoader), so open right away.
+    ref.current?.showModal();
     window.addEventListener(CHECKOUT_EVENT, open);
     return () => window.removeEventListener(CHECKOUT_EVENT, open);
   }, []);

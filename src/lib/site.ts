@@ -58,6 +58,14 @@ export const product = {
   dragTargets: "Slack, Chrome, Discord, WhatsApp or Finder",
 } as const;
 
+/** The macOS shortcut we compare with. Facts from Apple’s page only; never add speed claims. */
+export const builtInScreenshot = {
+  keys: ["⇧", "⌘", "4"],
+  shortcut: "⇧⌘4",
+  clipboardKey: "⌃",
+  source: "https://support.apple.com/102646",
+} as const;
+
 /** Everything beyond the main shortcut except the editor. */
 export const features: readonly { name: string; keys?: readonly string[]; body: string }[] = [
   {

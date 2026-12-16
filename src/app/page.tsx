@@ -1,6 +1,6 @@
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
-import { CheckoutDialog } from "@/components/sections/CheckoutDialog";
+import { CheckoutLoader } from "@/components/sections/CheckoutLoader";
 import { DetectionScan } from "@/components/sections/DetectionScan";
 import { Download } from "@/components/sections/Download";
 import { FAQ } from "@/components/sections/FAQ";
@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Nav } from "@/components/sections/Nav";
 import { Pricing } from "@/components/sections/Pricing";
 import { PrivacyBento } from "@/components/sections/PrivacyBento";
+import { ShortcutScene } from "@/components/sections/story/ShortcutScene";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { ScrollDemo } from "@/components/sections/ScrollDemo";
 
@@ -26,6 +27,7 @@ export default function Home() {
       <ChapterNav />
       <main>
         <Hero />
+        <ShortcutScene />
         <ScrollDemo />
         <DetectionScan />
         <Features />
@@ -35,7 +37,7 @@ export default function Home() {
         <FAQ />
       </main>
       <Footer />
-      <CheckoutDialog />
+      <CheckoutLoader />
     </>
   );
 }

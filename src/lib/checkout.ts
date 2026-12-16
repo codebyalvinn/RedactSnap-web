@@ -1,5 +1,9 @@
 export const CHECKOUT_EVENT = "redactsnap:open-checkout";
 
+/** Shared import of the sheet. Buttons call it on hover or focus, so a click rarely waits. */
+export const loadCheckoutDialog = () =>
+  import("@/components/sections/CheckoutDialog").then((mod) => mod.CheckoutDialog);
+
 /** Opens the checkout sheet from anywhere on the page. */
 export function openCheckout() {
   window.dispatchEvent(new Event(CHECKOUT_EVENT));

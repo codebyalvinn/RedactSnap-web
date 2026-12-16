@@ -51,7 +51,7 @@ export function ScrollDemo() {
   };
 
   return (
-    <section id="demo" aria-label="Demo" className="scroll-mt-20">
+    <section id="demo-old" aria-label="Demo" className="scroll-mt-20">
       <div ref={trackRef} className="relative hidden h-[400vh] md:motion-safe:block">
         <div className="sticky top-0 flex h-screen items-center pt-16">
           <div className="mx-auto grid w-full max-w-[1120px] grid-cols-[1.9fr_1fr] items-center gap-8 px-6 lg:gap-12">
