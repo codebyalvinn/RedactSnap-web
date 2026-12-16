@@ -123,9 +123,10 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [x] H6S4a: fakta, copy, warna, halaman Download
 - [x] H6S4b-A0: audit dan rencana (`docs/WEB-ANIM-PLAN.md`)
 - [x] H6S4b-A1: kerangka scroll + hero (menunggu persetujuan alvin)
-- [x] H6S4b-A2: perbandingan ⌘⇧X dan ⇧⌘4 (ilustrasi tangan + caption menunggu persetujuan alvin)
+- [x] H6S4b-A2: perbandingan ⌘⇧X dan ⇧⌘4 (ilustrasi tangan diganti lewat H6S4b-HF)
 - [x] H6S4b-A3, A4: seleksi, redaksi, latensi, HUD, Shelf + Genie, Recall, pemisah bab
 - [x] H6S4b-A5, A6: editor + sandbox, privasi, harga, polish (sisa DoD di log)
+- [ ] H6S4b-HF: perbaikan tangan, F1–F4 di `../RedactSnap/docs/HAND-FIX-PROMPT.md` (Opsi A, SVG; berhenti untuk persetujuan alvin setelah F1, F2, F3)
 - [ ] H6S4c: Polar sandbox, SEO, Lighthouse
 
 ### Log
