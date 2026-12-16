@@ -7,6 +7,7 @@ import { KeyOverlay } from "@/components/mockups/KeyOverlay";
 import { MacKeyboard } from "@/components/mockups/MacKeyboard";
 import { ReachLine } from "@/components/mockups/ReachLine";
 import { useScene } from "@/components/sections/story/StoryScene";
+import { Later } from "@/components/ui/Later";
 import { SFIcon } from "@/components/ui/SFIcon";
 import { demoSecrets } from "@/lib/demo-data";
 import type { KeyId } from "@/lib/keyboardLayout";
@@ -97,9 +98,11 @@ function Panel({ p, name, pose, third, redacts, footer }: PanelProps) {
       </div>
       <MiniScreen p={p} redacts={redacts} />
       <div className="relative mx-auto mt-[0.35em] h-[5.4em] w-[7.6em] shrink-0 text-[3em] md:text-[2.5em]">
-        <MacKeyboard pressed={pressed} />
-        <Hand pose={pose} move={move} press={{ pinky: shift, thumb: command, [reaches ? "index" : "ring"]: last }} />
-        <KeyOverlay pressed={pressed} />
+        <Later>
+          <MacKeyboard pressed={pressed} />
+          <Hand pose={pose} move={move} press={{ pinky: shift, thumb: command, [reaches ? "index" : "ring"]: last }} />
+          <KeyOverlay pressed={pressed} />
+        </Later>
         <ReachLine from="command" to={third} side={reaches ? "left" : "right"} show={line} />
       </div>
     </div>
@@ -157,19 +160,21 @@ export function ShortcutVisual() {
         }
       />
       <div aria-hidden className="h-full">
-        <Panel
-          p={scene}
-          name="Built-in screenshot"
-          pose="builtin"
-          third="4"
-          redacts={false}
-          footer={
-            <span className="flex items-center gap-[0.4em] text-[0.95em] text-ink-2">
-              <SFIcon name="plus" className="size-[0.9em]" />
-              <span className="font-mono font-semibold text-ink">{builtInScreenshot.clipboardKey}</span> to copy
-            </span>
-          }
-        />
+        <Later>
+          <Panel
+            p={scene}
+            name="Built-in screenshot"
+            pose="builtin"
+            third="4"
+            redacts={false}
+            footer={
+              <span className="flex items-center gap-[0.4em] text-[0.95em] text-ink-2">
+                <SFIcon name="plus" className="size-[0.9em]" />
+                <span className="font-mono font-semibold text-ink">{builtInScreenshot.clipboardKey}</span> to copy
+              </span>
+            }
+          />
+        </Later>
       </div>
     </div>
   );

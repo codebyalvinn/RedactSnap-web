@@ -5,6 +5,7 @@ import { Hand } from "@/components/mockups/Hand";
 import { KeyOverlay } from "@/components/mockups/KeyOverlay";
 import { MacKeyboard } from "@/components/mockups/MacKeyboard";
 import { SnapImage } from "@/components/mockups/SnapImage";
+import { Later } from "@/components/ui/Later";
 import { useScene } from "@/components/sections/story/StoryScene";
 import { useSeg } from "@/lib/scroll/useSeg";
 import { useTouch } from "@/lib/scroll/useTouch";
@@ -71,9 +72,11 @@ export function RecallVisual() {
         </div>
       </m.div>
       <div className="absolute bottom-[2.2em] left-[0.7em] h-[5.4em] w-[7.6em] text-[1.95em]">
-        <MacKeyboard pressed={pressed} />
-        <Hand pose="recall" move={move} press={{ ring: option, thumb: command, index: x }} />
-        <KeyOverlay pressed={pressed} />
+        <Later>
+          <MacKeyboard pressed={pressed} />
+          <Hand pose="recall" move={move} press={{ ring: option, thumb: command, index: x }} />
+          <KeyOverlay pressed={pressed} />
+        </Later>
       </div>
       <m.div className="absolute right-[2em] bottom-[3.6em] flex gap-[0.5em] text-[1.2em]" style={{ opacity: hud }}>
         <Arrow symbol="←" p={p} at={[]} />
