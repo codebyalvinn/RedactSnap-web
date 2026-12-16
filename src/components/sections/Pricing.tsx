@@ -1,5 +1,6 @@
 import { BuyButton } from "@/components/ui/BuyButton";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Kbd } from "@/components/ui/Kbd";
 import { Section } from "@/components/ui/Section";
 import { SFIcon } from "@/components/ui/SFIcon";
 import { available, product } from "@/lib/site";
@@ -16,7 +17,7 @@ export function Pricing() {
     <Section id="pricing" className="flex flex-col items-center text-center">
       <Eyebrow>Pricing</Eyebrow>
       <h2 className="mt-2 text-title md:text-headline">Pay once. Keep it.</h2>
-      <div className="reveal-me mt-12 w-full max-w-sm rounded-card bg-canvas p-6 text-left sm:p-8 shadow-popover">
+      <div className="reveal-me reveal-tilt mt-12 w-full max-w-sm rounded-card bg-canvas p-6 text-left sm:p-8 shadow-popover">
         <h3 className="text-callout font-semibold text-ink-2">Lifetime License</h3>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
           <span className="text-headline sm:text-display">{product.price.label}</span>
@@ -38,6 +39,10 @@ export function Pricing() {
           Payments by {product.paymentProvider} (Merchant of Record).
         </p>
       </div>
+      <p className="mt-8 text-callout text-ink-2">
+        Not sure yet? <a href="#download" className="font-semibold text-accent underline-offset-4 hover:underline">Download it</a> and press <Kbd />{". "}
+        {product.trialRedactions} free redactions to try.
+      </p>
     </Section>
   );
 }

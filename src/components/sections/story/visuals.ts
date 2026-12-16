@@ -40,6 +40,16 @@ export const visuals = {
     size: [44, 33, 34, 33],
     seconds: 3,
   },
+  editor: {
+    load: () => import("@/components/sections/story/EditorVisual").then((mod) => mod.EditorVisual),
+    size: [60, 33, 34, 34],
+    seconds: 9,
+  },
+  privacy: {
+    load: () => import("@/components/sections/story/PrivacyVisual").then((mod) => mod.PrivacyVisual),
+    size: [60, 27, 34, 36],
+    seconds: 3,
+  },
 } satisfies Record<string, Visual>;
 
 export type VisualName = keyof typeof visuals;

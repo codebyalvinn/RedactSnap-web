@@ -1,19 +1,9 @@
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Kbd } from "@/components/ui/Kbd";
 import { Section } from "@/components/ui/Section";
 import { SFIcon, type SFIconName } from "@/components/ui/SFIcon";
 import { history, product } from "@/lib/site";
 
 // Every statement here traces to "Arsitektur privasi" in the app README. Do not add claims.
-const pipeline = [
-  { name: product.shortcut, note: "You pick the area" },
-  { name: "ScreenCaptureKit", note: "Only that area" },
-  { name: "Vision OCR", note: "On your Mac" },
-  { name: "Regex + Luhn", note: "In memory" },
-  { name: "Core Image blur", note: "Local GPU" },
-  { name: "Clipboard", note: "Ready to paste" },
-];
-
 const cards: { icon: SFIconName; title: string; body: string; wide?: boolean }[] = [
   {
     icon: "network.slash",
@@ -29,24 +19,9 @@ const cards: { icon: SFIconName; title: string; body: string; wide?: boolean }[]
 
 export function PrivacyBento() {
   return (
-    <Section id="privacy" tone="surface">
-      <Eyebrow>Privacy</Eyebrow>
-      <h2 className="mt-2 max-w-[34ch] text-title md:text-headline">Your screenshot never leaves your Mac.</h2>
-      <p className="mt-4 max-w-[60ch] text-body text-ink-2 md:text-lead">
-        Capture, text recognition and blurring all happen locally.
-      </p>
-
-      <ol aria-label="Processing pipeline" className="mt-12 grid grid-cols-2 gap-2 rounded-card bg-canvas p-4 shadow-card sm:grid-cols-3 lg:grid-cols-6">
-        {pipeline.map((stage, index) => (
-          <li key={stage.name} style={{ "--i": index } as React.CSSProperties} className="pipeline-step rounded-hud bg-surface-2 px-3 py-4">
-            <span className="text-caption font-semibold text-ink-2">{index + 1}</span>
-            <p className="mt-1 text-callout font-semibold">{stage.name}</p>
-            <p className="text-caption text-ink-2">{stage.note}</p>
-          </li>
-        ))}
-      </ol>
-
-      <ul className="mt-4 grid gap-4 md:grid-cols-3">
+    <Section id="privacy-facts" tone="surface">
+      <h2 className="max-w-[34ch] text-title">What that means in practice.</h2>
+      <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {cards.map((card) => (
           <li key={card.title} className={`rounded-card bg-surface-2 p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-card ${card.wide ? "md:col-span-2" : ""}`}>
             <SFIcon name={card.icon} className="size-7 text-accent" />

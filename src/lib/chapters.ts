@@ -7,7 +7,8 @@ export const chapters = [
   { id: "review", label: "Review" },
   { id: "shelf", label: "Shelf" },
   { id: "recall", label: "Recall" },
-  { id: "features", label: "Editor" },
+  { id: "editor", label: "Editor" },
+  { id: "features", label: "Try it" },
   { id: "privacy", label: "Privacy" },
   { id: "pricing", label: "Pricing" },
 ] as const;

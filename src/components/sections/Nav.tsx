@@ -3,9 +3,9 @@ import { Logo } from "@/components/ui/Logo";
 import { links, product } from "@/lib/site";
 
 const anchors = [
-  { href: "#demo", label: "Demo" },
-  { href: "#detect", label: "Detection" },
-  { href: "#features", label: "Features" },
+  { href: "#capture", label: "How it works" },
+  { href: "#shelf", label: "Shelf" },
+  { href: "#editor", label: "Editor" },
   { href: "#privacy", label: "Privacy" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },

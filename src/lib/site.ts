@@ -78,19 +78,6 @@ export const builtInScreenshot = {
   source: "https://support.apple.com/102646",
 } as const;
 
-/** Everything beyond the main shortcut except the editor. */
-export const features: readonly { name: string; keys?: readonly string[]; body: string }[] = [
-  {
-    name: "Snap Shelf",
-    body: "Click the menu bar icon to see your recent redacted snaps. Click one to copy it again, or drag it into another app. Open at Login is optional.",
-  },
-  {
-    name: "Recall HUD",
-    keys: product.recallShortcutKeys,
-    body: "Brings back your last snap from any app. Use the arrow keys to step through the ones before it.",
-  },
-];
-
 export const editorTools = {
   keys: ["E"],
   body: "Press E on a snap in the shelf or the Recall HUD, or use the Edit button. Everything can be undone.",
@@ -126,3 +113,13 @@ export const firstLaunch = {
     "Confirm, and enter your Mac password if asked.",
   ],
 } as const;
+
+/** What happens to a capture, in order. Source: "Arsitektur privasi" in the app README. */
+export const pipeline = [
+  { name: product.shortcut, note: "You pick the area" },
+  { name: "ScreenCaptureKit", note: "Only that area" },
+  { name: "Vision OCR", note: "On your Mac" },
+  { name: "Regex + Luhn", note: "In memory" },
+  { name: "Core Image blur", note: "Local GPU" },
+  { name: "Clipboard", note: "Ready to paste" },
+] as const;

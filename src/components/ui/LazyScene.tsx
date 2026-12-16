@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { startTransition, useEffect, useRef, useState, type ComponentType } from "react";
 
 type LazySceneProps<P extends object> = {
   /** Dynamic import of the scene. Keep it outside the component so it stays the same function. */
@@ -12,7 +12,7 @@ type LazySceneProps<P extends object> = {
 
 /**
  * Downloads and mounts a scene shortly before it scrolls into view, which keeps its code out of the
- * first load. A timeout covers the case where the observer never fires.
+ * first load. Mounting is a transition, so React can pause it for a frame while the visitor scrolls.
  */
 export function LazyScene<P extends object>({ load, sceneProps, className }: LazySceneProps<P>) {
   const ref = useRef<HTMLDivElement>(null);
@@ -27,7 +27,9 @@ export function LazyScene<P extends object>({ load, sceneProps, className }: Laz
       if (started) return;
       started = true;
       load().then(
-        (component) => !cancelled && setScene(() => component),
+        (component) => {
+          if (!cancelled) startTransition(() => setScene(() => component));
+        },
         () => {
           started = false;
         },
@@ -35,11 +37,9 @@ export function LazyScene<P extends object>({ load, sceneProps, className }: Laz
     };
     const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && show(), { rootMargin: "100% 0px" });
     observer.observe(node);
-    const fallback = window.setTimeout(show, 6000);
     return () => {
       cancelled = true;
       observer.disconnect();
-      window.clearTimeout(fallback);
     };
   }, [load]);
 

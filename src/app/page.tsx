@@ -13,8 +13,10 @@ import { Pricing } from "@/components/sections/Pricing";
 import { PrivacyBento } from "@/components/sections/PrivacyBento";
 import { CaptureScene } from "@/components/sections/story/CaptureScene";
 import { ChapterBreak } from "@/components/sections/story/ChapterBreak";
+import { EditorScene } from "@/components/sections/story/EditorScene";
 import { HudScene } from "@/components/sections/story/HudScene";
 import { Latency } from "@/components/sections/story/Latency";
+import { PrivacyScene } from "@/components/sections/story/PrivacyScene";
 import { RecallScene } from "@/components/sections/story/RecallScene";
 import { RedactScene } from "@/components/sections/story/RedactScene";
 import { ShelfScene } from "@/components/sections/story/ShelfScene";
@@ -42,7 +44,11 @@ export default function Home() {
         <ChapterBreak number={3} name="Recall" line="Nothing good gets lost." />
         <ShelfScene />
         <RecallScene />
+        <ChapterBreak number={4} name="Edit" line="Some secrets only you can spot." />
+        <EditorScene />
         <Features />
+        <ChapterBreak number={5} name="Privacy" line="It stays between you and your Mac." />
+        <PrivacyScene />
         <PrivacyBento />
         <Pricing />
         <Download />

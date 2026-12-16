@@ -4,7 +4,7 @@ export function RedactText({ text, redacted }: { text: string; redacted: boolean
     <span className="relative inline-block">
       <span className={`redact-sharp transition-opacity ${redacted ? "opacity-0" : "opacity-100"}`}>{text}</span>
       <span
-        className={`redact-blur absolute inset-0 blur-[5px] transition-opacity select-none ${redacted ? "opacity-100" : "opacity-0"}`}
+        className={`redact-blur absolute inset-0 blur-[0.36em] transition-opacity select-none ${redacted ? "opacity-100" : "opacity-0"}`}
       >
         {text}
       </span>

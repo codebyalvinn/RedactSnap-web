@@ -59,7 +59,7 @@ export function StoryScene({ id, pin, className = "", children }: StorySceneProp
       id={id}
       data-live={live || undefined}
       style={{ "--pin": `${pin * 100}vh`, "--pin-short": `${(1 + (pin - 1) / 2) * 100}vh` } as React.CSSProperties}
-      className="scene relative story:h-(--pin-short) story-full:h-(--pin)"
+      className="scene relative scroll-mt-8 story:scroll-mt-0 story:h-(--pin-short) story-full:h-(--pin)"
     >
       <div className={`story:sticky story:top-0 story:h-svh story:overflow-hidden ${className}`}>
         <SceneContext value={scene}>{children}</SceneContext>
