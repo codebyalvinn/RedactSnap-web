@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { CheckoutLoader } from "@/components/sections/CheckoutLoader";
@@ -35,26 +34,25 @@ export default function Home() {
       <ChapterNav />
       <main>
         <Hero />
-        {/* Each boundary hydrates as its own short task instead of one long one for the whole page. */}
-        <Suspense><ShortcutScene /></Suspense>
-        <Suspense><ChapterBreak number={1} name="Capture" line="Select it. The rest is done for you." /></Suspense>
-        <Suspense><CaptureScene /></Suspense>
-        <Suspense><RedactScene /></Suspense>
-        <Suspense><Latency /></Suspense>
-        <Suspense><ChapterBreak number={2} name="Review" line="You always get the last word." /></Suspense>
-        <Suspense><HudScene /></Suspense>
-        <Suspense><ChapterBreak number={3} name="Recall" line="Nothing good gets lost." /></Suspense>
-        <Suspense><ShelfScene /></Suspense>
-        <Suspense><RecallScene /></Suspense>
-        <Suspense><ChapterBreak number={4} name="Edit" line="Some secrets only you can spot." /></Suspense>
-        <Suspense><EditorScene /></Suspense>
-        <Suspense><Features /></Suspense>
-        <Suspense><ChapterBreak number={5} name="Privacy" line="It stays between you and your Mac." /></Suspense>
-        <Suspense><PrivacyScene /></Suspense>
-        <Suspense><PrivacyBento /></Suspense>
-        <Suspense><Pricing /></Suspense>
-        <Suspense><Download /></Suspense>
-        <Suspense><FAQ /></Suspense>
+        <ShortcutScene />
+        <ChapterBreak number={1} name="Capture" line="Select it. The rest is done for you." />
+        <CaptureScene />
+        <RedactScene />
+        <Latency />
+        <ChapterBreak number={2} name="Review" line="You always get the last word." />
+        <HudScene />
+        <ChapterBreak number={3} name="Recall" line="Nothing good gets lost." />
+        <ShelfScene />
+        <RecallScene />
+        <ChapterBreak number={4} name="Edit" line="Some secrets only you can spot." />
+        <EditorScene />
+        <Features />
+        <ChapterBreak number={5} name="Privacy" line="It stays between you and your Mac." />
+        <PrivacyScene />
+        <PrivacyBento />
+        <Pricing />
+        <Download />
+        <FAQ />
       </main>
       <Footer />
       <CheckoutLoader />
