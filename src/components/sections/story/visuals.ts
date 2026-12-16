@@ -15,6 +15,31 @@ export const visuals = {
     size: [66, 34, 34, 69.6],
     seconds: 4,
   },
+  capture: {
+    load: () => import("@/components/sections/story/CaptureVisual").then((mod) => mod.CaptureVisual),
+    size: [44, 31, 34, 31],
+    seconds: 2,
+  },
+  redact: {
+    load: () => import("@/components/sections/story/RedactVisual").then((mod) => mod.RedactVisual),
+    size: [44, 31, 34, 31],
+    seconds: 2.5,
+  },
+  hud: {
+    load: () => import("@/components/sections/story/HudVisual").then((mod) => mod.HudVisual),
+    size: [46, 31, 34, 27],
+    seconds: 2.5,
+  },
+  shelf: {
+    load: () => import("@/components/sections/story/ShelfVisual").then((mod) => mod.ShelfVisual),
+    size: [60, 31, 34, 31],
+    seconds: 3,
+  },
+  recall: {
+    load: () => import("@/components/sections/story/RecallVisual").then((mod) => mod.RecallVisual),
+    size: [44, 33, 34, 33],
+    seconds: 3,
+  },
 } satisfies Record<string, Visual>;
 
 export type VisualName = keyof typeof visuals;

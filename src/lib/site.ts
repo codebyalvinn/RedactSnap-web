@@ -58,6 +58,18 @@ export const product = {
   dragTargets: "Slack, Chrome, Discord, WhatsApp or Finder",
 } as const;
 
+/**
+ * Selection released → clipboard ready. Source: ../RedactSnap/docs/PERF-H6.md (2026-12-16): 10 runs each,
+ * "light" = 4 matches, "dense" = 144 lines that all match.
+ */
+export const perf = {
+  runs: 10,
+  area: "1440 × 900 pt",
+  machine: "MacBook Air with M1",
+  typical: { median: "376 ms" },
+  dense: { median: "1.6 seconds" },
+} as const;
+
 /** The macOS shortcut we compare with. Facts from Apple’s page only; never add speed claims. */
 export const builtInScreenshot = {
   keys: ["⇧", "⌘", "4"],

@@ -15,16 +15,18 @@ export type DemoLine = {
   text: string;
   /** Accessible name of the token. */
   label: string;
+  /** Short category name shown next to a match. */
+  chip?: string;
   /** True when auto-detection would blur it. Plain lines can still be blurred by hand. */
   detected: boolean;
 };
 
 export const demoLines: readonly DemoLine[] = [
-  { id: "email", prefix: "owner: ", text: demoSecrets.email, label: "email address", detected: true },
-  { id: "apiKey", prefix: "key: ", text: demoSecrets.apiKey, label: "API key", detected: true },
-  { id: "phone", prefix: "phone: ", text: demoSecrets.phone, label: "phone number", detected: true },
-  { id: "card", prefix: "card: ", text: demoSecrets.card, label: "card number", detected: true },
-  { id: "ip", prefix: "server: ", text: demoSecrets.ip, label: "IP address", detected: true },
+  { id: "email", prefix: "owner: ", text: demoSecrets.email, label: "email address", chip: "Email", detected: true },
+  { id: "apiKey", prefix: "key: ", text: demoSecrets.apiKey, label: "API key", chip: "API key", detected: true },
+  { id: "phone", prefix: "phone: ", text: demoSecrets.phone, label: "phone number", chip: "Phone", detected: true },
+  { id: "card", prefix: "card: ", text: demoSecrets.card, label: "card number", chip: "Card", detected: true },
+  { id: "ip", prefix: "server: ", text: demoSecrets.ip, label: "IP address", chip: "IP address", detected: true },
   { id: "status", prefix: "", text: "deploy finished", label: "status line", detected: false },
 ];
 

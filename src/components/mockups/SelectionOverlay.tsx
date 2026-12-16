@@ -52,7 +52,7 @@ export function SelectionOverlay({ drag, dim }: SelectionOverlayProps) {
         <span className="absolute -top-2 left-0 h-4 w-px bg-ink" />
         <span className="absolute top-0 -left-2 h-px w-4 bg-ink" />
         <span className="absolute top-1.5 left-0 flex w-0 justify-end">
-          <m.span className="mr-1.5 rounded-[4px] bg-ink px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap text-white">
+          <m.span className="mr-1.5 w-[8.5em] shrink-0 text-center rounded-[4px] bg-ink px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap text-white">
             {label}
           </m.span>
         </span>

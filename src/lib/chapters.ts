@@ -1,10 +1,13 @@
 /** Sections a visitor can jump to from the chapter dots. `id` is the section’s anchor. */
 export const chapters = [
   { id: "top", label: "Start" },
-  { id: "demo", label: "Demo" },
+  { id: "demo", label: "Shortcut" },
+  { id: "capture", label: "Capture" },
   { id: "detect", label: "Detection" },
-  { id: "features", label: "Features" },
+  { id: "review", label: "Review" },
+  { id: "shelf", label: "Shelf" },
+  { id: "recall", label: "Recall" },
+  { id: "features", label: "Editor" },
   { id: "privacy", label: "Privacy" },
   { id: "pricing", label: "Pricing" },
-  { id: "download", label: "Download" },
 ] as const;

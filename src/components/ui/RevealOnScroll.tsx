@@ -4,8 +4,8 @@ import { useEffect } from "react";
 
 /** Elements that fade and rise in when they first enter the viewport. */
 const targets = [
-  "main > section:not(#demo) :is(h2, h2 + p, li, details, .reveal-me)",
-  "#demo > div:last-child :is(h2, li, .reveal-me)",
+  "main > section:not(.scene, #speed) :is(h2, h2 + p, li, details, .reveal-me)",
+  ".reveal-word",
 ].join(", ");
 
 /**
@@ -43,7 +43,7 @@ export function RevealOnScroll() {
       if (parent) {
         const n = siblingIndex.get(parent) ?? 0;
         siblingIndex.set(parent, n + 1);
-        el.style.setProperty("--reveal-delay", `${Math.min(n, 5) * 70}ms`);
+        el.style.setProperty("--reveal-delay", el.classList.contains("reveal-word") ? `${n * 30}ms` : `${Math.min(n, 5) * 70}ms`);
       }
       el.classList.add("reveal-hidden");
       observer.observe(el);

@@ -8,29 +8,25 @@ type QuickHUDProps = {
   onToggle: (id: string) => void;
 };
 
-/** The floating Quick-HUD (BLUEPRINT §1). Every box in the preview is a real toggle. */
+/** The floating Quick-HUD, in em. Every box in the preview is a real toggle. */
 export function QuickHUD({ redacted, onToggle }: QuickHUDProps) {
-  const count = Object.values(redacted).filter(Boolean).length;
-  const status = `${count} redacted · Copied ✓`;
-
+  const status = `${Object.values(redacted).filter(Boolean).length} redacted · Copied ✓`;
   return (
-    <div role="group" aria-label="Quick-HUD preview" className="glass rounded-hud p-1.5 sm:p-2">
-      <div className="flex h-6 items-center justify-between gap-2 px-1 text-caption font-semibold">
-        <p role="status" className="flex items-center gap-1.5">
-          <span aria-hidden className="size-2 rounded-full bg-ok" />
+    <div role="group" aria-label="Quick-HUD preview" className="glass rounded-[1.1em] p-[0.7em]">
+      <div className="flex h-[2em] items-center justify-between px-[0.4em] font-semibold">
+        <p role="status" className="flex items-center gap-[0.5em]">
+          <span aria-hidden className="size-[0.6em] rounded-full bg-ok" />
           {/* Re-keyed on change so the header flashes. */}
-          <m.span key={status + JSON.stringify(redacted)} initial={{ opacity: 0.2 }} animate={{ opacity: 1 }}>
+          <m.span key={JSON.stringify(redacted)} initial={{ opacity: 0.2 }} animate={{ opacity: 1 }}>
             {status}
           </m.span>
         </p>
-        <span aria-hidden>
-          <SFIcon name="xmark" className="size-3 text-ink-2" />
-        </span>
+        <SFIcon name="xmark" className="size-[1em] text-ink-2" />
       </div>
-      <ul className="mt-1 space-y-2.5 rounded-control bg-canvas px-2 py-2 text-[10px] whitespace-nowrap sm:space-y-1.5 sm:text-caption">
+      <ul className="mt-[0.3em] rounded-[0.6em] bg-canvas px-[0.9em] py-[0.5em] whitespace-nowrap">
         {demoLines.map((line) => (
-          <li key={line.id} className="font-mono">
-            <span aria-hidden className="text-ink-2">{line.prefix}</span>
+          <li key={line.id} className="flex h-[2.5em] items-center font-mono">
+            <span aria-hidden className="whitespace-pre text-ink-2">{line.prefix}</span>
             <RedactBox
               text={line.text}
               label={line.label}
@@ -41,7 +37,7 @@ export function QuickHUD({ redacted, onToggle }: QuickHUDProps) {
           </li>
         ))}
       </ul>
-      <p className="px-1 pt-1 text-[10px] text-ink-2 sm:text-caption">Click a box to blur/unblur · Drag to app</p>
+      <p className="px-[0.4em] pt-[0.6em] text-[0.9em] text-ink-2">Click a box to blur/unblur · Drag to app</p>
     </div>
   );
 }
