@@ -15,7 +15,7 @@ export function Download() {
   return (
     <Section id="download">
       <div className="flex flex-col items-center text-center">
-        <img src="/brand/icon-512.png" alt="" width={64} height={64} className="size-16" />
+        <img src="/brand/icon-192.png" alt="" width={64} height={64} className="size-16" />
         <h2 className="mt-4 text-title md:text-headline">Try it on your next screenshot.</h2>
         <p className="mt-3 text-body text-ink-2">{product.trialRedactions} free redactions. No account.</p>
         {available.download ? (

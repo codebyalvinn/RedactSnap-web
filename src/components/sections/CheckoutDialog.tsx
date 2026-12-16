@@ -115,7 +115,7 @@ export function CheckoutDialog() {
 
         <section className="flex flex-col p-4 md:p-6">
           <div className="flex items-start justify-between gap-4">
-            <img src="/brand/icon-512.png" alt="" width={44} height={44} className="size-11" />
+            <img src="/brand/icon-192.png" alt="" width={44} height={44} className="size-11" />
             <button
               type="button"
               onClick={close}
