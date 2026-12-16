@@ -1,6 +1,8 @@
 /** Hand-drawn SF Symbols-style icons (no icon package, no Apple assets). */
 const paths = {
   checkmark: <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />,
+  "pause.fill": <path d="M6 4h4v16H6zM14 4h4v16h-4z" />,
+  "play.fill": <path d="M7 4v16l13-8z" />,
   xmark: <path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />,
   plus: <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />,
   "lock.fill": <path d="M8 10V8a4 4 0 0 1 8 0v2h.5a1.5 1.5 0 0 1 1.500 1.500v7a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 18.500v-7A1.500 1.500 0 0 1 7.500 10H8Zm2 0h4V8a2 2 0 1 0-4 0v2Z" />,

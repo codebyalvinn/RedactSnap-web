@@ -17,7 +17,7 @@ export type DemoProgress = {
   drag: MotionValue<number>;
 };
 
-type DemoStageProps = {
+export type DemoStageProps = {
   progress: DemoProgress;
   redacted: Redactions;
   onToggle: (id: string) => void;

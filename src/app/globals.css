@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Pinned scroll scenes. Keep both queries identical to src/lib/scroll/useStoryMode.ts. */
+@custom-variant story {
+  @media (min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) { @slot; }
+}
+@custom-variant story-full {
+  @media (min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) { @slot; }
+}
+
+/* Desktop windows with room to spare under the hero copy. */
+@custom-variant tall {
+  @media (min-width: 1024px) and (min-height: 860px) { @slot; }
+}
+
 /* ─────────────────────────────────────────────────────────────
    RedactSnap web design tokens. Spec: web/CLAUDE.md §2.
    Light-first only. No dark-mode overrides in v1.
@@ -150,23 +163,30 @@
 /* Scroll reveal: only applied by RevealOnScroll, so no-JS visitors see everything. */
 .reveal-hidden {
   opacity: 0;
-  filter: blur(12px);
   transform: translateY(40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), filter 0.7s ease-out var(--reveal-delay, 0ms);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
-.reveal-hidden.reveal-in { opacity: 1; filter: blur(0); transform: none; }
+.reveal-hidden.reveal-in { opacity: 1; transform: none; }
 
-/* Page-load entrance: floating nav drops in, hero blocks rise out of a blur one after another. */
-@keyframes rise-in { from { opacity: 0; filter: blur(14px); transform: translateY(40px); } to { opacity: 1; filter: blur(0); transform: none; } }
+/* Page-load entrance for secondary elements only. The headline is the LCP and never starts hidden. */
+@keyframes hero-ease { from { opacity: 0; transform: translateY(12px); } }
 @keyframes drop-in { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .nav-in { animation: drop-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  #top > div > * { animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  #top > div > :nth-child(2) { animation-delay: 0.08s; }
-  #top > div > :nth-child(3) { animation-delay: 0.16s; }
-  #top > div > :nth-child(4) { animation-delay: 0.24s; }
-  #top > div > :nth-child(5) { animation-delay: 0.36s; }
+  .nav-in { animation: drop-in 0.7s var(--ease-out-expo) both; }
+  .hero-ease { animation: hero-ease 0.6s var(--ease-out-expo) backwards; }
 }
+
+/* Opening frame of a scene until Motion takes over (StoryScene sets data-live). Motion’s server
+   output is the finished frame, so without this the hero would jump from flat to tilted. */
+@media (min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .scene:not([data-live]) .scene-camera { transform: translateY(80px) scale(0.86) rotateX(22deg) !important; }
+  .scene:not([data-live]) .scene-late { opacity: 0 !important; }
+  .scene:not([data-live]) .redact-sharp { opacity: 1; }
+  .scene:not([data-live]) .redact-blur { opacity: 0; }
+}
+
+/* A scene on screen gets the GPU to itself. */
+html[data-scene] .ambient-blob { animation-play-state: paused; }
 
 /* Native <dialog> sheet: fades and rises in, and out again, with no JS timers. */
 .sheet { opacity: 0; transform: translateY(16px) scale(0.98); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.4s allow-discrete, display 0.4s allow-discrete; }
@@ -177,11 +197,7 @@
 @keyframes glow-rise { 0%, 100% { transform: scaleY(0.8); opacity: 0.75; } 50% { transform: scaleY(1.12); opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) { .glow-bar { animation: glow-rise 5.5s ease-in-out infinite; } }
 
-/* Phones: cheaper reveals and smaller ambient glows so scrolling stays smooth. */
-@media (max-width: 767px) {
-  .reveal-hidden { filter: blur(4px); transform: translateY(28px); }
-  @keyframes rise-in { from { opacity: 0; filter: blur(4px); transform: translateY(28px); } to { opacity: 1; filter: blur(0); transform: none; } }
-}
+@media (max-width: 767px) { .reveal-hidden { transform: translateY(28px); } }
 
 /* Receipt ticket: notches at the tear line, scalloped bottom edge, drop shadow that follows the shape. */
 .ticket-shadow { filter: drop-shadow(0 24px 40px rgb(11 18 32 / 0.35)); }

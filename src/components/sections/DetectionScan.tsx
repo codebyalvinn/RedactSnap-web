@@ -3,6 +3,7 @@
 import { m, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { useState } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PauseButton } from "@/components/ui/PauseButton";
 import { Section } from "@/components/ui/Section";
 import { demoLines } from "@/lib/demo-data";
 import { useLoop } from "@/lib/useLoop";
@@ -62,7 +63,7 @@ function Chip({ t, index, label }: { t: MotionValue<number>; index: number; labe
 
 /** A looping scan over a fake log: Vision finds the matches one by one and each one blurs. */
 export function DetectionScan() {
-  const { ref, t } = useLoop<HTMLDivElement>(6, 3);
+  const { ref, t, paused, togglePaused } = useLoop<HTMLDivElement>(6, 3);
   const [original, setOriginal] = useState(false);
   const [found, setFound] = useState(0);
   const beam = useTransform(t, [SCAN_FROM, SCAN_TO], ["-100%", "0%"]);
@@ -102,10 +103,11 @@ export function DetectionScan() {
               </m.div>
             </div>
           </div>
-          <div className="mt-4 flex items-center justify-between gap-4">
-            <p role="status" className="text-callout font-semibold text-ink-2">
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <p role="status" aria-live="off" className="mr-auto text-callout font-semibold text-ink-2">
               {found} of {product.categories.length} matches blurred
             </p>
+            <PauseButton paused={paused} onToggle={togglePaused} />
             <button
               type="button"
               aria-pressed={original}

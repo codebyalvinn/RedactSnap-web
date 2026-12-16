@@ -1,8 +1,7 @@
 "use client";
 
 import { LazyMotion, MotionConfig } from "motion/react";
-
-const loadFeatures = () => import("./motionFeatures").then((mod) => mod.default);
+import { loadFeatures } from "@/components/ui/loadFeatures";
 
 /** Loads only the DOM animation features, after first paint. Use `m.*` (not `motion.*`) everywhere below. */
 export function MotionProvider({ children }: { children: React.ReactNode }) {

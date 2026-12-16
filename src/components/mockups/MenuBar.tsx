@@ -1,7 +1,7 @@
 "use client";
 
 import { MenuBarIcon } from "@/components/ui/MenuBarIcon";
-import { AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m, type MotionValue } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import { SFIcon } from "@/components/ui/SFIcon";
 import { duration, spring } from "@/lib/motion";
@@ -9,8 +9,14 @@ import { product } from "@/lib/site";
 
 const row = "flex w-full items-center justify-between gap-6 rounded-control px-3 py-1 text-left";
 
+type MenuBarProps = {
+  onRedact: () => void;
+  /** Pulse of the status icon, driven by a scene. */
+  iconScale?: MotionValue<number>;
+};
+
 /** Fake macOS menu bar with the RedactSnap status item and its menu (BLUEPRINT §3). */
-export function MenuBar({ onRedact }: { onRedact: () => void }) {
+export function MenuBar({ onRedact, iconScale }: MenuBarProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -61,7 +67,9 @@ export function MenuBar({ onRedact }: { onRedact: () => void }) {
             onClick={() => setOpen((value) => !value)}
             className={`flex h-6 w-8 cursor-pointer items-center justify-center rounded-control ${open ? "bg-hairline-strong" : "hover:bg-hairline"}`}
           >
-            <MenuBarIcon />
+            <m.span className="flex" style={{ scale: iconScale }}>
+              <MenuBarIcon />
+            </m.span>
           </button>
           <AnimatePresence>
             {open && (

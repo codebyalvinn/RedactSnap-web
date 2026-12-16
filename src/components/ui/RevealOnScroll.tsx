@@ -5,7 +5,6 @@ import { useEffect } from "react";
 /** Elements that fade and rise in when they first enter the viewport. */
 const targets = [
   "main > section:not(#demo) :is(h2, h2 + p, li, details, .reveal-me)",
-  "#top > div > *",
   "#demo > div:last-child :is(h2, li, .reveal-me)",
 ].join(", ");
 

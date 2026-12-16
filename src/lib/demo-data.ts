@@ -38,3 +38,31 @@ export const initialRedactions: Redactions = Object.fromEntries(
 export const selection = { x0: 4, y0: 10, x1: 88, y1: 84 } as const;
 /** Size shown in the W × H label when the drag completes, in points. */
 export const selectionSize = { width: 540, height: 344 } as const;
+
+export type HeroSecret = { id: string; text: string; label: string };
+
+/** Hero dashboard. Eight secrets, blurred in this order while the visitor scrolls. */
+export const heroFacts: readonly (HeroSecret & { title: string; wide?: boolean })[] = [
+  { id: "key", title: "API key", text: demoSecrets.apiKey, label: "API key", wide: true },
+  { id: "card", title: "Card", text: demoSecrets.card, label: "card number" },
+  { id: "server", title: "Server", text: demoSecrets.ip, label: "IP address" },
+];
+
+export const heroCustomers: readonly { name: string; email: HeroSecret; phone?: HeroSecret }[] = [
+  {
+    name: "Jamie Doe",
+    email: { id: "email-1", text: demoSecrets.email, label: "Jamie’s email" },
+    phone: { id: "phone-1", text: demoSecrets.phone, label: "Jamie’s phone number" },
+  },
+  {
+    name: "Robin Roe",
+    email: { id: "email-2", text: "robin@example.com", label: "Robin’s email" },
+    phone: { id: "phone-2", text: "+1 (555) 010-2290", label: "Robin’s phone number" },
+  },
+  { name: "Sam Poe", email: { id: "email-3", text: "sam@example.com", label: "Sam’s email" } },
+];
+
+export const heroSecretIds: readonly string[] = [
+  ...heroFacts.map((fact) => fact.id),
+  ...heroCustomers.flatMap((customer) => [customer.email.id, ...(customer.phone ? [customer.phone.id] : [])]),
+];

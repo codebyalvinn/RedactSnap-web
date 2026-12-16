@@ -145,7 +145,7 @@ Aturan:
 - **60 fps**: hanya animasikan `transform` dan `opacity`. Dilarang animasi `width/height/top/left/filter/backdrop-filter/box-shadow`. Elemen yang bergerak terus diberi `will-change: transform` hanya selama aktif.
 - **Zero layout shift (CLS = 0)**: semua mockup punya ukuran tetap (`aspect-ratio` atau tinggi eksplisit); tanpa font web; gambar (jika ada) punya `width/height`.
 - Tanpa `useState` yang berubah tiap frame scroll. Tanpa listener `scroll` manual; pakai `useScroll`.
-- Anggaran: JS first-load halaman `/` ≤ 180 KB gzip; tanpa gambar raster > 200 KB; total `out/` ≤ 2 MB. Cek ukuran dari output `npm run build`.
+- Anggaran: JS first-load halaman `/` ≤ 180 KB gzip, ditambah chunk lazy scene cerita ≤ 60 KB gzip (alvin, 2026-12-16); tanpa gambar raster > 200 KB; total `out/` ≤ 2 MB. Cek ukuran dari output `npm run build`.
 - Lighthouse (mobile, M4): Performance ≥ 95, Accessibility = 100, Best Practices = 100, SEO = 100. LCP < 1,8 dtk, CLS = 0, TBT < 100 ms.
 - Elemen kaca dan blur berat dimatikan (`display:none` atau varian statis) di luar viewport.
 
