@@ -120,8 +120,9 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [ ] Build dengan env produksi, uji `out/` di host statis, 0 request pihak ketiga (**sebagian:** host statis & 0 pihak ketiga lulus; build dengan URL produksi asli menunggu URL)
 
 ### M5: Selaras v1.1 (H6S4a–c)
-- [x] H6S4a: fakta, copy, warna, halaman Download (menunggu persetujuan alvin)
-- [ ] H6S4b: demo v1.1 (A0–A6 di `../RedactSnap/docs/WEB-ANIMATION-PROMPT.md`)
+- [x] H6S4a: fakta, copy, warna, halaman Download
+- [x] H6S4b-A0: audit dan rencana (`docs/WEB-ANIM-PLAN.md`)
+- [ ] H6S4b: demo v1.1 (A1–A6 di `../RedactSnap/docs/WEB-ANIMATION-PROMPT.md`)
 - [ ] H6S4c: Polar sandbox, SEO, Lighthouse
 
 ### Log
@@ -132,7 +133,7 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 | M2 | 2026-12-15 | 168,2 KB gzip | DoD lulus di Chromium headless: 0 long task saat scroll 240 frame, CLS 0, state sama setelah scroll maju/mundur, toggle via keyboard & mouse, mobile/reduced-motion statis. Belum diuji di perangkat asli, Safari, Firefox. |
 | M3 | 2026-12-15 | 168,3 KB gzip | DoD lulus: klaim privasi dari README app, FAQ terbuka tanpa JS, tanpa hardcode harga/trial/jumlah Mac. FAQ refund & pindah Mac sengaja tidak dibuat (belum ada kebijakan). |
 | M4 | 2026-12-15 | 168,8 KB gzip, `out/` 1005 KB | Lighthouse 12 (`serve`, Chromium headless): **mobile 99 / 100 / 100 / 100** (LCP 2,2 dtk, CLS 0, TBT 40 ms), **desktop 100 / 100 / 100 / 100** (LCP 0,5 dtk). 320–1920px tanpa overflow, tanpa 404, hanya origin sendiri. **Belum tercapai:** LCP mobile < 1,8 dtk (§4); DoD "URL produksi asli" (mekanisme env sudah diuji dengan URL contoh). |
-| H6S4a | 2026-12-16 | 178,2 KB gzip (cara ukur sekarang: semua skrip di `index.html` kecuali nomodule; sebelum perubahan juga 178,2), `out/` ±1,9 MB | Fakta v1.1 di `site.ts`, section Features dan Download, klaim notarized dihapus, biru `#2F6FC6`. Audit: `docs/AUDIT-H6S4a.md`. 320/375/768/1440 tanpa overflow, CLS ≤ 0,0006, 0 request pihak ketiga saat load, 0 error. **Anggaran JS (180) dan `out/` (2 MB) hampir habis sebelum H6S4b.** |
+| H6S4a | 2026-12-16 | 178,2 KB gzip (cara ukur sekarang: semua skrip di `index.html` kecuali nomodule; sebelum perubahan juga 178,2), `out/` ±1,9 MB | Fakta v1.1 di `site.ts`, section Features dan Download, klaim notarized dihapus, biru `#2F6FC6`. Audit: `docs/AUDIT-H6S4a.md`. 320/375/768/1440 tanpa overflow, CLS ≤ 0,0006, 0 request pihak ketiga saat load, 0 error. **Anggaran JS (180) hampir habis sebelum H6S4b;** `out/` 1,64 MB bila dihitung per byte. |
 
 ### Input yang masih dibutuhkan dari alvin
 - [x] Harga final $9.99 (2026-12-15)
