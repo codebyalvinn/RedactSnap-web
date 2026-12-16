@@ -12,13 +12,14 @@ const labels: Partial<Record<KeyId, [symbol: string, name: string]>> = {
   space: ["", ""],
 };
 
-function KeyLabel({ id }: { id: KeyId }) {
+/** Sits in the upper half of the key, where a fingertip on the key leaves it readable. */
+export function KeyLabel({ id }: { id: KeyId }) {
   const special = labels[id];
-  if (!special) return <span className="text-[0.36em] font-medium">{id}</span>;
+  if (!special) return <span className="absolute inset-x-0 top-0 pt-[0.32em] text-center text-[0.38em] leading-none font-medium">{id}</span>;
   return (
-    <span className="flex flex-col items-center leading-none">
+    <span className={`absolute top-[0.1em] left-0 flex flex-col items-center leading-none ${id === "command" ? "right-[0.34em]" : "right-0"}`}>
       {special[0] && <span className="text-[0.36em]">{special[0]}</span>}
-      <span className="mt-[0.3em] text-[0.18em]">{special[1]}</span>
+      <span className="mt-[0.25em] text-[0.18em]">{special[1]}</span>
     </span>
   );
 }

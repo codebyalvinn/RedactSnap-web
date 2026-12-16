@@ -2,10 +2,12 @@
 
 import { m, useTransform, type MotionValue } from "motion/react";
 import { Hand } from "@/components/mockups/Hand";
+import { KeyOverlay } from "@/components/mockups/KeyOverlay";
 import { MacKeyboard } from "@/components/mockups/MacKeyboard";
 import { SnapImage } from "@/components/mockups/SnapImage";
 import { useScene } from "@/components/sections/story/StoryScene";
 import { useSeg } from "@/lib/scroll/useSeg";
+import { useTouch } from "@/lib/scroll/useTouch";
 import { useStep } from "@/lib/scroll/useStep";
 
 const entries = [
@@ -34,7 +36,8 @@ export function RecallVisual() {
   const option = useSeg(p, 0.06, 0.13);
   const command = useSeg(p, 0.1, 0.17);
   const x = useSeg(p, 0.14, 0.22);
-  const still = useTransform(p, () => 0);
+  const move = useSeg(p, 0, 0.12);
+  const pressed = { option: useTouch(option), command: useTouch(command), X: useTouch(x) };
   const hud = useSeg(p, 0.3, 0.38);
   const hudY = useTransform(hud, [0, 1], ["0.6em", "0em"]);
   const index = useStep(p, (v) => turns.filter((t) => v >= t).length);
@@ -53,9 +56,9 @@ export function RecallVisual() {
           <span className="text-ink-2">{index + 1} / {entries.length}</span>
         </div>
         <div className="overflow-hidden rounded-[0.7em]">
-          <m.div className="flex h-[11em]" style={{ x: track }}>
+          <m.div className="flex h-[8em]" style={{ x: track }}>
             {entries.map((entry, i) => (
-              <span key={entry.meta} className="h-full w-full shrink-0 text-[1.6em]">
+              <span key={entry.meta} className="h-full w-full shrink-0 text-[1.25em]">
                 <SnapImage variant={2 - i} />
               </span>
             ))}
@@ -67,9 +70,10 @@ export function RecallVisual() {
           <span className="rounded-full px-[1.4em] py-[0.45em] text-accent shadow-hairline">Delete</span>
         </div>
       </m.div>
-      <div className="absolute bottom-[0.2em] left-[0.8em] h-[5.4em] w-[7.6em] text-[2.1em]">
-        <MacKeyboard pressed={{ option, command, X: x }} />
-        <Hand pose={{ pinky: "option", thumb: "command", ring: "X" }} press={{ pinky: option, thumb: command, third: x }} lift={still} />
+      <div className="absolute bottom-[2.2em] left-[0.7em] h-[5.4em] w-[7.6em] text-[1.95em]">
+        <MacKeyboard pressed={pressed} />
+        <Hand pose="recall" move={move} press={{ ring: option, thumb: command, index: x }} />
+        <KeyOverlay pressed={pressed} />
       </div>
       <m.div className="absolute right-[2em] bottom-[3.6em] flex gap-[0.5em] text-[1.2em]" style={{ opacity: hud }}>
         <Arrow symbol="←" p={p} at={[]} />

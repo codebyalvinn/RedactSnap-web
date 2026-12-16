@@ -12,7 +12,7 @@ type Visual = {
 export const visuals = {
   shortcut: {
     load: () => import("@/components/sections/story/ShortcutVisual").then((mod) => mod.ShortcutVisual),
-    size: [66, 34, 34, 69.6],
+    size: [66, 34, 34, 76.8],
     seconds: 4,
   },
   capture: {

@@ -2,7 +2,8 @@
 
 import { m, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { useState } from "react";
-import { Hand, type HandPose } from "@/components/mockups/Hand";
+import { Hand } from "@/components/mockups/Hand";
+import { KeyOverlay } from "@/components/mockups/KeyOverlay";
 import { MacKeyboard } from "@/components/mockups/MacKeyboard";
 import { ReachLine } from "@/components/mockups/ReachLine";
 import { useScene } from "@/components/sections/story/StoryScene";
@@ -11,6 +12,7 @@ import { demoSecrets } from "@/lib/demo-data";
 import type { KeyId } from "@/lib/keyboardLayout";
 import { usePlayback } from "@/lib/scroll/usePlayback";
 import { useSeg } from "@/lib/scroll/useSeg";
+import { useTouch } from "@/lib/scroll/useTouch";
 import { builtInScreenshot, product } from "@/lib/site";
 
 const tokens = [demoSecrets.email, demoSecrets.apiKey];
@@ -39,8 +41,8 @@ function MiniScreen({ p, redacts }: { p: MotionValue<number>; redacts: boolean }
   const done = useSeg(p, 0.74, 0.8);
   const land = useTransform(done, (k) => `${(1 - k) * -2}em`);
   return (
-    <div className="wallpaper relative h-[10.4em] overflow-hidden rounded-[0.8em] shadow-hairline">
-      <div className="absolute top-[1.5em] left-[1.5em] w-[17.4em] rounded-[0.7em] bg-canvas px-[1em] py-[0.9em] shadow-card">
+    <div className="wallpaper relative h-[9.4em] overflow-hidden rounded-[0.8em] shadow-hairline">
+      <div className="absolute top-[1em] left-[1.5em] w-[17.4em] rounded-[0.7em] bg-canvas px-[1em] py-[0.9em] shadow-card">
         <p className="mb-[0.5em] text-[0.8em] text-ink-2">Customer</p>
         <div className="space-y-[0.5em]">
           {tokens.map((text, i) => (
@@ -48,8 +50,8 @@ function MiniScreen({ p, redacts }: { p: MotionValue<number>; redacts: boolean }
           ))}
         </div>
       </div>
-      <m.div className="absolute top-[1em] left-[1em] h-[7.9em] w-[18.6em] origin-top-left bg-accent/15" style={{ scaleX: grow, scaleY: grow, opacity: selection }} />
-      <m.div className="absolute top-[1em] left-[1em]" style={{ opacity: selection, x, y }}>
+      <m.div className="absolute top-[0.5em] left-[1em] h-[7.9em] w-[18.6em] origin-top-left bg-accent/15" style={{ scaleX: grow, scaleY: grow, opacity: selection }} />
+      <m.div className="absolute top-[0.5em] left-[1em]" style={{ opacity: selection, x, y }}>
         <m.span className="absolute -top-[0.9em] left-0 h-[1.8em] w-px bg-ink" style={{ opacity: cross }} />
         <m.span className="absolute top-0 -left-[0.9em] h-px w-[1.8em] bg-ink" style={{ opacity: cross }} />
       </m.div>
@@ -73,30 +75,32 @@ function MiniScreen({ p, redacts }: { p: MotionValue<number>; redacts: boolean }
 type PanelProps = {
   p: MotionValue<number>;
   name: string;
-  pose: HandPose;
+  pose: "redactsnap" | "builtin";
   third: KeyId;
   redacts: boolean;
-  reaches: boolean;
   footer: React.ReactNode;
 };
 
-function Panel({ p, name, pose, third, redacts, reaches, footer }: PanelProps) {
+function Panel({ p, name, pose, third, redacts, footer }: PanelProps) {
+  const reaches = pose === "builtin";
   const shift = useSeg(p, 0.1, 0.17);
   const command = useSeg(p, 0.14, 0.21);
   const last = useSeg(p, reaches ? 0.2 : 0.18, reaches ? 0.32 : 0.25);
-  const lift = useSeg(p, reaches ? 0.1 : 2, reaches ? 0.26 : 3);
+  const move = useSeg(p, 0.05, reaches ? 0.26 : 0.16);
+  const pressed = { shift: useTouch(shift), command: useTouch(command), [third]: useTouch(last) };
   const line = useSeg(p, 0.28, 0.34);
   return (
-    <div className="relative flex h-[33.8em] flex-col overflow-hidden rounded-[1.4em] bg-surface-2 p-[1.2em] md:h-full">
+    <div className="relative flex h-[37.4em] flex-col overflow-hidden rounded-[1.4em] bg-surface-2 p-[1.2em] md:h-full">
       <div className="mb-[0.9em] flex items-center justify-between">
         <p className="text-[1.15em] font-semibold">{name}</p>
         {footer}
       </div>
       <MiniScreen p={p} redacts={redacts} />
-      <div className="relative mx-auto mt-[0.35em] h-[5.4em] w-[7.6em] text-[3.15em]">
-        <MacKeyboard pressed={{ shift, command, [third]: last }} />
-        <Hand pose={pose} press={{ pinky: shift, thumb: command, third: last }} lift={lift} />
-        <ReachLine from="command" to={third} show={line} />
+      <div className="relative mx-auto mt-[0.35em] h-[5.4em] w-[7.6em] shrink-0 text-[3em] md:text-[2.5em]">
+        <MacKeyboard pressed={pressed} />
+        <Hand pose={pose} move={move} press={{ pinky: shift, thumb: command, [reaches ? "index" : "ring"]: last }} />
+        <KeyOverlay pressed={pressed} />
+        <ReachLine from="command" to={third} side={reaches ? "left" : "right"} show={line} />
       </div>
     </div>
   );
@@ -131,10 +135,9 @@ export function ShortcutVisual() {
       <Panel
         p={p}
         name={product.name}
-        pose={{ pinky: "shift", thumb: "command", ring: "X" }}
+        pose="redactsnap"
         third="X"
         redacts
-        reaches={false}
         footer={
           <span role="group" aria-label="Try the shortcut" className="flex items-center gap-[0.4em]">
             <span className="mr-[0.3em] text-[0.9em] text-ink-2">Try it</span>
@@ -157,10 +160,9 @@ export function ShortcutVisual() {
         <Panel
           p={scene}
           name="Built-in screenshot"
-          pose={{ pinky: "shift", thumb: "command", index: "4" }}
+          pose="builtin"
           third="4"
           redacts={false}
-          reaches
           footer={
             <span className="flex items-center gap-[0.4em] text-[0.95em] text-ink-2">
               <SFIcon name="plus" className="size-[0.9em]" />
