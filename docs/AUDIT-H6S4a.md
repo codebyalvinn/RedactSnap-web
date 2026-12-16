@@ -15,10 +15,11 @@ Sumber: kode app, `../RedactSnap/docs/FEATURES.md`, `../RedactSnap/CLAUDE.md`. B
 | OCR gagal | – | tidak ada | FAQ: tidak ada yang disalin, tersedia editor |
 | Canonical/OG `redactsnap.app` | `site.ts` | ❌ domain tidak merespons | Bawaan = situs live |
 | 5 kategori, 20 redaksi, $9.99, 3 Mac, macOS 13+, universal, izin Screen Recording saja, satu request aktivasi | semua | ✅ | – |
-| "Free v1.x updates" | Pricing, CheckoutDialog | ❓ tidak ada di dokumen app | Menunggu konfirmasi alvin |
+| "Free v1.x updates" | Pricing, CheckoutDialog | ✅ dikonfirmasi alvin 2026-12-16: selamanya, termasuk setiap update | "Every future update included" + FAQ |
 
 ## Verifikasi langkah Open Anyway (macOS 26.2, 25C56)
 App uji kecil (sertifikat Apple Development yang sama, hardened runtime, atribut karantina) dibuka, lalu teksnya dibaca lewat Accessibility:
 - Dialog: "“…” Not Opened" · "Apple could not verify “…” is free of malware that may harm your Mac or compromise your privacy." · tombol Move to Trash, Done.
 - System Settings › Privacy & Security › Security: "“…” was blocked to protect your Mac." · tombol Open Anyway.
+- App uji ad-hoc (tanpa sertifikat, seperti rilis 1.1.0 nanti): teks dan tombol sama persis (2026-12-16).
 - **Tidak diuji:** menekan Open Anyway dan konfirmasi sesudahnya (butuh kata sandi alvin), DMG asli dari browser, versi macOS lain. Langkah 4 dan batas ±1 jam berasal dari panduan Apple.

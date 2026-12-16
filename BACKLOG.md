@@ -6,7 +6,6 @@
 
 ## Syarat sebelum situs tayang
 - Situs menyebut versi 1.1.0: tayangkan bersamaan dengan DMG 1.1.0 (H6S5).
-- Konfirmasi "Free v1.x updates" (belum ada di dokumen app).
 
 ## Pembayaran (2026-12-15)
 - Harga final $9.99 (site.ts); pastikan produk Polar memakai harga yang sama.

@@ -53,8 +53,7 @@ export function Download() {
             <h3 className="text-lead font-semibold">macOS will block the first launch</h3>
             <p className="mt-2 max-w-[60ch] text-body text-ink-2">
               {product.name} isn’t notarized, so Apple hasn’t checked this build for malware. It comes from a small
-              independent developer without a paid Apple Developer membership. If you trust the source, you can open it
-              yourself:
+              independent developer. If you trust the source, you can open it yourself:
             </p>
             <ol className="mt-4 list-decimal space-y-2 pl-6 text-body marker:text-ink-2">
               {firstLaunch.steps.map((step) => (

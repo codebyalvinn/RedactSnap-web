@@ -139,6 +139,6 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [x] Activation limit Polar: 3 Mac (2026-12-16)
 - [x] `NEXT_PUBLIC_POLAR_CHECKOUT_URL` (link produksi jadi nilai bawaan di `site.ts`)
 - [ ] `NEXT_PUBLIC_DMG_DOWNLOAD_URL` dan `NEXT_PUBLIC_DMG_SHA256` (setelah H6S5)
-- [ ] Domain final (bawaan sekarang: situs live `redactsnap.getnimbus.cloud`)
+- [x] Domain: `redactsnap.getnimbus.cloud` untuk beberapa bulan ke depan (alvin, 2026-12-16); migrasi nanti
 - [ ] Kebijakan refund dan pindah Mac (belum ada di FAQ)
-- [ ] Konfirmasi "Free v1.x updates" (diklaim situs, belum ada di dokumen app)
+- [x] Lisensi selamanya, termasuk setiap update (alvin, 2026-12-16)

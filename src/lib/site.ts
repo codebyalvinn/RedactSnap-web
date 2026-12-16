@@ -43,7 +43,8 @@ export const product = {
   /** Final price, set by the owner on 2026-12-15 (was a $12 placeholder). Keep in sync with the Polar product. */
   price: { amount: 9.99, currency: "USD", label: "$9.99", note: "one-time" },
   maxMacs: 3,
-  updates: "Free v1.x updates",
+  /** Confirmed by the owner on 2026-12-16: the license never expires and covers every update. */
+  updates: "Every future update included",
   paymentProvider: "Polar",
   copyrightYear: 2026,
   categories: [
@@ -92,8 +93,8 @@ export const history = {
 } as const;
 
 /**
- * Opening a build that is not notarized. Steps 1–3 were checked on macOS 26.2 with an app signed the
- * same way; step 4 comes from Apple's guide. Do not add wording for versions nobody has checked.
+ * Opening a build that is not notarized. Steps 1–3 were checked on macOS 26.2 with ad-hoc signed and
+ * development-signed test apps (same wording); step 4 comes from Apple's guide. Do not add wording for versions nobody has checked.
  */
 export const firstLaunch = {
   testedOn: "macOS 26.2",

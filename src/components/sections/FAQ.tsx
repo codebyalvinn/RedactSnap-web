@@ -33,6 +33,10 @@ const questions = [
     a: `One license covers up to ${product.maxMacs} Macs.`,
   },
   {
+    q: "Does the license expire?",
+    a: "No. You pay once, and every future update is included.",
+  },
+  {
     q: "Which versions of macOS are supported?",
     a: `${product.minMacOS} or later.`,
   },
