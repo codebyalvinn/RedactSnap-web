@@ -123,7 +123,9 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [x] H6S4a: fakta, copy, warna, halaman Download
 - [x] H6S4b-A0: audit dan rencana (`docs/WEB-ANIM-PLAN.md`)
 - [x] H6S4b-A1: kerangka scroll + hero (menunggu persetujuan alvin)
-- [ ] H6S4b: demo v1.1 (A2–A6 di `../RedactSnap/docs/WEB-ANIMATION-PROMPT.md`)
+- [x] H6S4b-A2: perbandingan ⌘⇧X dan ⇧⌘4 (ilustrasi tangan + caption menunggu persetujuan alvin)
+- [x] H6S4b-A3, A4: seleksi, redaksi, latensi, HUD, Shelf + Genie, Recall, pemisah bab
+- [x] H6S4b-A5, A6: editor + sandbox, privasi, harga, polish (sisa DoD di log)
 - [ ] H6S4c: Polar sandbox, SEO, Lighthouse
 
 ### Log
@@ -136,6 +138,7 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 | M4 | 2026-12-15 | 168,8 KB gzip, `out/` 1005 KB | Lighthouse 12 (`serve`, Chromium headless): **mobile 99 / 100 / 100 / 100** (LCP 2,2 dtk, CLS 0, TBT 40 ms), **desktop 100 / 100 / 100 / 100** (LCP 0,5 dtk). 320–1920px tanpa overflow, tanpa 404, hanya origin sendiri. **Belum tercapai:** LCP mobile < 1,8 dtk (§4); DoD "URL produksi asli" (mekanisme env sudah diuji dengan URL contoh). |
 | H6S4a | 2026-12-16 | 178,2 KB gzip (cara ukur sekarang: semua skrip di `index.html` kecuali nomodule; sebelum perubahan juga 178,2), `out/` ±1,9 MB | Fakta v1.1 di `site.ts`, section Features dan Download, klaim notarized dihapus, biru `#2F6FC6`. Audit: `docs/AUDIT-H6S4a.md`. 320/375/768/1440 tanpa overflow, CLS ≤ 0,0006, 0 request pihak ketiga saat load, 0 error. **Anggaran JS (180) hampir habis sebelum H6S4b;** `out/` 1,64 MB bila dihitung per byte. |
 | H6S4b-A1 | 2026-12-16 | 179,1 KB gzip (sebelum 178,2); chunk lazy demo 5,9 KB + fitur motion 17,5 KB; `out/` 1,68 MB | StoryScene (pin CSS), `useStoryMode`, `useSceneProgress`, `useSeg`, LazyScene, ChapterNav, SkipLink, PauseButton, `keyboardLayout.ts`, hero 4.0. LCP 2,6 → 0,45–0,6 dtk (H1; server lokal, CPU 4×). Long task saat scroll 0, CLS ≤ 0,0001. Filter blur dihapus dari animasi reveal. fps dengan GPU, Lighthouse, Safari, Firefox belum diukur. |
+| H6S4b-A2…A6 | 2026-12-16 | 175,3 KB gzip (A1: 179,1); kode adegan lazy ±35 KB + fitur motion 17,5 KB; `out/` 1,78 MB | Semua adegan 4.1–4.11. Chromium headless, server lokal: CLS 0, tanpa overflow di 320/375/768/1024/1440/1920, 0 request pihak ketiga saat scroll penuh, 0 error, 0 id ganda, 0 jangkar rusak. Uji interaksi: 3 keycap, sandbox (copy, kotak, crop, panah, ⇧B, ⌘Z hanya saat fokus), fokus Tab selalu bercincin. LCP CPU 4× 1,4–1,9 dtk, setara build A1 di skrip yang sama (1,6–1,7; angka A1 0,45–0,6 tidak terulang malam ini, mesin sibuk). **DoD belum lulus:** long task CPU 4×: saat load umumnya 54–79 ms, saat scroll 51–84 ms (batas 50; CPU 1×: 0 saat scroll). Checkout: dialog dan iframe Polar termuat; isi halaman bayar diblokir Polar di alamat lokal, header untuk domain produksi mengizinkan. **Belum diukur:** fps dengan GPU, Lighthouse, Safari, Firefox, VoiceOver, perangkat asli. |
 
 ### Input yang masih dibutuhkan dari alvin
 - [x] Harga final $9.99 (2026-12-15)
