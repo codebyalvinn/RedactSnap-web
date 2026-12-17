@@ -5,7 +5,7 @@ import { Footer } from "@/components/sections/Footer";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
-import { available, links, product } from "@/lib/site";
+import { downloadEntry, product } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `Thank you · ${product.name}`,
@@ -46,7 +46,7 @@ export default function Thanks() {
               </li>
             ))}
           </ol>
-          <Button href={available.download ? links.download : `/${links.download}`} className="mt-8 w-full">
+          <Button href={product.notarized ? downloadEntry : `/${downloadEntry}`} className="mt-8 w-full">
             Download {product.name}
           </Button>
           <p className="mt-4 text-center text-callout">

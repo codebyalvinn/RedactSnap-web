@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
-import { links } from "@/lib/site";
+import { downloadEntry } from "@/lib/site";
 
 const anchors = [
   { href: "#capture", label: "How it works" },
@@ -27,7 +27,7 @@ export function Nav() {
             </li>
           ))}
         </ul>
-        <Button size="sm" href={links.download}>
+        <Button size="sm" href={downloadEntry}>
           Download
         </Button>
       </nav>

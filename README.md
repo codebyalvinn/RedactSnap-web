@@ -43,8 +43,8 @@ Semua `NEXT_PUBLIC_*` di-inline **saat build**. Ganti nilainya → build ulang �
 | Variabel | Isi | Fallback bila kosong |
 |---|---|---|
 | `NEXT_PUBLIC_POLAR_CHECKOUT_URL` | Link checkout Polar untuk produk Lifetime | `#pricing` |
-| `NEXT_PUBLIC_DMG_DOWNLOAD_URL` | URL langsung ke `RedactSnap-1.1.0.dmg` (belum notarized) | `#download` |
-| `NEXT_PUBLIC_DMG_SHA256` | SHA-256 DMG, tampil di section Download | baris disembunyikan |
+| `NEXT_PUBLIC_DMG_DOWNLOAD_URL` | URL langsung ke DMG (belum notarized) | DMG 1.1.0 di GitHub Releases |
+| `NEXT_PUBLIC_DMG_SHA256` | SHA-256 DMG, tampil di section Download | nilai DMG 1.1.0 |
 | `NEXT_PUBLIC_SITE_URL` | Domain kanonik (untuk OpenGraph, sitemap, canonical) | `https://redactsnap.getnimbus.cloud` (situs live) |
 
 ### Menyiapkan checkout Polar
@@ -158,7 +158,7 @@ Satu milestone per sesi. DoD lengkap per milestone ada di [`CLAUDE.md` §5](CLAU
 - [x] Harga final $9.99 (2026-12-15)
 - [x] Activation limit Polar: 3 Mac (2026-12-16)
 - [x] `NEXT_PUBLIC_POLAR_CHECKOUT_URL` (link produksi jadi nilai bawaan di `site.ts`)
-- [ ] `NEXT_PUBLIC_DMG_DOWNLOAD_URL` dan `NEXT_PUBLIC_DMG_SHA256` (setelah H6S5)
+- [x] URL dan SHA-256 DMG 1.1.0: baku di `src/lib/site.ts` (2026-12-17). Rilis berikutnya: ubah keduanya + `product.version`
 - [x] Domain: `redactsnap.getnimbus.cloud` untuk beberapa bulan ke depan (alvin, 2026-12-16); migrasi nanti
 - [ ] Kebijakan refund dan pindah Mac (belum ada di FAQ)
 - [x] Lisensi selamanya, termasuk setiap update (alvin, 2026-12-16)

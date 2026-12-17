@@ -10,11 +10,14 @@ export const links = {
     process.env.NEXT_PUBLIC_POLAR_CHECKOUT_URL,
     "https://buy.polar.sh/polar_cl_AgbkQiPqhvQhOnAIZLP9HMbtBb8Iyq4sPjWVD1PF41r",
   ),
-  /** DMG of the current version (not notarized, see product.notarized). Falls back to #download until the release exists. */
-  download: env(process.env.NEXT_PUBLIC_DMG_DOWNLOAD_URL, "#download"),
+  /** DMG of the current version (not notarized, see product.notarized). Update together with sha256 and product.version. */
+  download: env(
+    process.env.NEXT_PUBLIC_DMG_DOWNLOAD_URL,
+    "https://github.com/codebyalvinn/RedactSnap/releases/download/v1.1.0/RedactSnap-1.1.0.dmg",
+  ),
   site: env(process.env.NEXT_PUBLIC_SITE_URL, "https://redactsnap.getnimbus.cloud"),
-  /** SHA-256 of the DMG. Empty until the release exists; the page then hides the row. */
-  sha256: env(process.env.NEXT_PUBLIC_DMG_SHA256, ""),
+  /** SHA-256 of that exact DMG. The page hides the row when this is empty. */
+  sha256: env(process.env.NEXT_PUBLIC_DMG_SHA256, "76ddf43cd1f698b847edd3f13210f0421eb85fa67f7c3cb91ed1d59dbd745c24"),
 } as const;
 
 /** False while a link is still the in-page fallback, so the page can say so instead of pretending. */
@@ -132,3 +135,9 @@ export const pipeline = [
   { name: "Core Image blur", note: "Local GPU" },
   { name: "Clipboard", note: "Ready to paste" },
 ] as const;
+
+/**
+ * Where Download buttons outside the Download section lead. While macOS blocks the first launch, they go to
+ * the section first, so nobody gets the DMG without seeing how to open it.
+ */
+export const downloadEntry = product.notarized ? links.download : "#download";

@@ -4,7 +4,7 @@ import { StoryScene } from "@/components/sections/story/StoryScene";
 import { BuyButton } from "@/components/checkout/BuyButton";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { links, product } from "@/lib/site";
+import { downloadEntry, product } from "@/lib/site";
 
 /** The headline never starts hidden: it is the largest paint. Only the secondary parts ease in. */
 export function Hero() {
@@ -24,7 +24,7 @@ export function Hero() {
             it. All on your Mac.
           </p>
           <div className="hero-ease mt-5 flex flex-col items-center gap-3 [animation-delay:60ms] sm:flex-row">
-            <Button href={links.download}>Download Free Trial · {product.minMacOSShort}</Button>
+            <Button href={downloadEntry}>Download Free Trial · {product.minMacOSShort}</Button>
             <BuyButton variant="secondary">Buy Lifetime License</BuyButton>
             <HeroShortcut />
           </div>
