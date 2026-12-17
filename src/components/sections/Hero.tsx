@@ -1,7 +1,7 @@
 import { HeroShortcut } from "@/components/sections/story/HeroShortcut";
 import { HeroStage } from "@/components/sections/story/HeroStage";
 import { StoryScene } from "@/components/sections/story/StoryScene";
-import { BuyButton } from "@/components/ui/BuyButton";
+import { BuyButton } from "@/components/checkout/BuyButton";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { links, product } from "@/lib/site";
@@ -9,7 +9,8 @@ import { links, product } from "@/lib/site";
 /** The headline never starts hidden: it is the largest paint. Only the secondary parts ease in. */
 export function Hero() {
   return (
-    <div className="-mt-12">
+    // Clipped sideways: the stage’s glow is wider than a phone. Clip, unlike hidden, keeps the pinning.
+    <div className="-mt-12 overflow-x-clip">
       <StoryScene id="top" pin={1.6} className="pt-20 pb-16 text-center md:pt-24 story:pb-0">
         <div className="mx-auto flex max-w-[1120px] flex-col items-center px-6">
           <div className="hero-ease">

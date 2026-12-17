@@ -180,43 +180,22 @@
 /* A scene on screen gets the GPU to itself. */
 html[data-scene] .ambient-blob { animation-play-state: paused; }
 
-/* Native <dialog> sheet: fades and rises in, and out again, with no JS timers. */
-.sheet { opacity: 0; transform: translateY(16px) scale(0.98); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.4s allow-discrete, display 0.4s allow-discrete; }
-.sheet[open] { opacity: 1; transform: none; }
-@starting-style { .sheet[open] { opacity: 0; transform: translateY(16px) scale(0.98); } }
-.sheet::backdrop { transition: opacity 0.3s ease, overlay 0.4s allow-discrete, display 0.4s allow-discrete; }
-
-@keyframes glow-rise { 0%, 100% { transform: scaleY(0.8); opacity: 0.75; } 50% { transform: scaleY(1.12); opacity: 1; } }
-@media (prefers-reduced-motion: no-preference) { .glow-bar { animation: glow-rise 5.5s ease-in-out infinite; } }
+/* Native <dialog> sheet. The panel drops in with a spring (CheckoutSheet); this is the fade around it.
+   data-instant skips the fade when Polar’s overlay takes its place. */
+.sheet { opacity: 0; transition: opacity 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
+.sheet[open] { opacity: 1; }
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.25);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.sheet[open]::backdrop { opacity: 1; }
+@starting-style { .sheet[open], .sheet[open]::backdrop { opacity: 0; } }
+.sheet[data-instant], .sheet[data-instant]::backdrop { transition: none; }
 
 @media (max-width: 767px) { .reveal-hidden { transform: translateY(28px); } }
-
-/* Receipt ticket: notches at the tear line, scalloped bottom edge, drop shadow that follows the shape. */
-.ticket-shadow { filter: drop-shadow(0 24px 40px rgb(11 18 32 / 0.35)); }
-.ticket-top {
-  --notch: 11px;
-  mask: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) left / 51% 100% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) right / 51% 100% no-repeat;
-  -webkit-mask: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) left / 51% 100% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) right / 51% 100% no-repeat;
-}
-.ticket-bottom {
-  --notch: 11px;
-  mask: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) left / 51% 100% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) right / 51% 100% no-repeat;
-  -webkit-mask: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) left / 51% 100% no-repeat,
-        radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) right / 51% 100% no-repeat;
-}
-.ticket-scallop {
-  mask: radial-gradient(circle 11px at 50% 100%, transparent 97%, #000) 0 0 / 43.3px 100% repeat-x;
-  -webkit-mask: radial-gradient(circle 11px at 50% 100%, transparent 97%, #000) 0 0 / 43.3px 100% repeat-x;
-}
-@keyframes ticket-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes ticket-pop { 0% { opacity: 0; transform: scale(0.4); } 60% { transform: scale(1.12); } 100% { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  dialog[open] .ticket-rise { animation: ticket-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 120ms; }
-  dialog[open] .ticket-pop { animation: ticket-pop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
-}
 
 /* Fake screens drawn in em, so each one scales like a picture. The box reserves its size before the
    scene’s code arrives. --w/--h: drawing size in em from 768px, --wn/--hn: on phones. */

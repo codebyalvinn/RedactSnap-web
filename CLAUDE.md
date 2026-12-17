@@ -19,7 +19,7 @@ Sumber kebenaran, urut prioritas:
    **Dilarang:** "notarized", "verified by Apple", "no security warning" (DMG belum notarized; lihat `site.ts` `notarized`), pin to screen, teks label, nomor langkah, scroll capture, export ke file, shortcut kustom, deteksi wajah, OCR selain Inggris, auto-update, "AI", testimoni/angka unduhan palsu, logo pelanggan palsu.
 4. **Link eksternal hanya lewat `links` di `src/lib/site.ts`** (env `NEXT_PUBLIC_POLAR_CHECKOUT_URL`, `NEXT_PUBLIC_DMG_DOWNLOAD_URL`, `NEXT_PUBLIC_SITE_URL`). Jangan mengarang URL checkout atau DMG.
 5. **Nol dependensi baru** tanpa izin user. Yang diizinkan: `next`, `react`, `react-dom`, `motion`, `tailwindcss`. Ikon = SVG inline buatan sendiri (gaya SF Symbols), bukan paket ikon. Jangan memakai font SF Pro sebagai file web (lisensi Apple); pakai system font stack.
-6. **Nol pihak ketiga di runtime**: tanpa analytics, tanpa Google Fonts, tanpa CDN, tanpa embed. Situs yang menjual "zero telemetry" tidak boleh punya tracker.
+6. **Nol pihak ketiga di runtime**: tanpa analytics, tanpa Google Fonts, tanpa CDN. Pengecualian: embed Polar (skrip dari jsDelivr, versi di-pin + SRI di `src/lib/polarCheckout.ts`) hanya dimuat setelah user menekan Continue to secure payment; tidak ada request ke Polar/jsDelivr saat halaman dibuka. Situs yang menjual "zero telemetry" tidak boleh punya tracker.
 7. **Copy situs dalam bahasa Inggris** (pasar global, sama dengan UI app). Dokumen kerja boleh Bahasa Indonesia.
 8. **Hanya di-scope milestone aktif.** Ide di luar milestone → 1 baris di `web/BACKLOG.md`, lanjutkan kerja.
 

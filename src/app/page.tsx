@@ -1,6 +1,6 @@
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
-import { CheckoutLoader } from "@/components/sections/CheckoutLoader";
+import { CheckoutLoader } from "@/components/checkout/CheckoutLoader";
 import { Download } from "@/components/sections/Download";
 import { FAQ } from "@/components/sections/FAQ";
 import { Features } from "@/components/sections/Features";

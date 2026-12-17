@@ -1,16 +1,9 @@
-import { BuyButton } from "@/components/ui/BuyButton";
+import { BuyButton } from "@/components/checkout/BuyButton";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Kbd } from "@/components/ui/Kbd";
 import { Section } from "@/components/ui/Section";
 import { SFIcon } from "@/components/ui/SFIcon";
-import { available, product } from "@/lib/site";
-
-const included = [
-  `${product.trialRedactions} free redactions before you pay`,
-  "One-time purchase, no subscription",
-  `Use on up to ${product.maxMacs} Macs`,
-  product.updates,
-];
+import { available, licensePerks, product } from "@/lib/site";
 
 export function Pricing() {
   return (
@@ -18,7 +11,7 @@ export function Pricing() {
       <Eyebrow>Pricing</Eyebrow>
       <h2 className="mt-2 text-title md:text-headline">Pay once. Keep it.</h2>
       <div className="reveal-me reveal-tilt mt-12 w-full max-w-sm rounded-card bg-canvas p-6 text-left sm:p-8 shadow-popover">
-        <h3 className="text-callout font-semibold text-ink-2">Lifetime License</h3>
+        <h3 className="text-callout font-semibold text-ink-2">{product.licenseName}</h3>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
           <span className="text-headline sm:text-display">{product.price.label}</span>
           <span className="text-body text-ink-2">
@@ -26,7 +19,7 @@ export function Pricing() {
           </span>
         </p>
         <ul className="mt-6 space-y-3 text-body">
-          {included.map((item) => (
+          {licensePerks.map((item) => (
             <li key={item} className="flex items-start gap-3">
               <SFIcon name="checkmark" className="mt-1 size-4 text-accent" />
               {item}

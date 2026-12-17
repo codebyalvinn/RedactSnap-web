@@ -25,6 +25,7 @@ export const available = {
 
 export const product = {
   name: "RedactSnap",
+  licenseName: "Lifetime License",
   version: "1.1.0",
   /** True only once `spctl` reports "source=Notarized Developer ID" for the published DMG. */
   notarized: false,
@@ -57,6 +58,14 @@ export const product = {
   hudAutoDismissSeconds: 8,
   dragTargets: "Slack, Chrome, Discord, WhatsApp or Finder",
 } as const;
+
+/** What the license includes. Shown on the pricing card and in the checkout sheet. */
+export const licensePerks = [
+  `${product.trialRedactions} free redactions before you pay`,
+  "One-time purchase, no subscription",
+  `Use on up to ${product.maxMacs} Macs`,
+  product.updates,
+] as const;
 
 /**
  * Selection released → clipboard ready. Source: ../RedactSnap/docs/PERF-H6.md (2026-12-16): 10 runs each,
