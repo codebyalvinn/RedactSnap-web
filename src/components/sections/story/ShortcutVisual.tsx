@@ -2,18 +2,13 @@
 
 import { m, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { useState } from "react";
-import { Hand } from "@/components/mockups/Hand";
-import { KeyOverlay } from "@/components/mockups/KeyOverlay";
-import { MacKeyboard } from "@/components/mockups/MacKeyboard";
-import { ReachLine } from "@/components/mockups/ReachLine";
+import { builtInReach, ReachDiagram, redactsnapReach, type Reach } from "@/components/mockups/ReachDiagram";
 import { useScene } from "@/components/sections/story/StoryScene";
 import { Later } from "@/components/ui/Later";
 import { SFIcon } from "@/components/ui/SFIcon";
 import { demoSecrets } from "@/lib/demo-data";
-import type { KeyId } from "@/lib/keyboardLayout";
 import { usePlayback } from "@/lib/scroll/usePlayback";
 import { useSeg } from "@/lib/scroll/useSeg";
-import { useTouch } from "@/lib/scroll/useTouch";
 import { builtInScreenshot, product } from "@/lib/site";
 
 const tokens = [demoSecrets.email, demoSecrets.apiKey];
@@ -76,34 +71,23 @@ function MiniScreen({ p, redacts }: { p: MotionValue<number>; redacts: boolean }
 type PanelProps = {
   p: MotionValue<number>;
   name: string;
-  pose: "redactsnap" | "builtin";
-  third: KeyId;
+  reach: Reach;
   redacts: boolean;
   footer: React.ReactNode;
 };
 
-function Panel({ p, name, pose, third, redacts, footer }: PanelProps) {
-  const reaches = pose === "builtin";
-  const shift = useSeg(p, 0.1, 0.17);
-  const command = useSeg(p, 0.14, 0.21);
-  const last = useSeg(p, reaches ? 0.2 : 0.18, reaches ? 0.32 : 0.25);
-  const move = useSeg(p, 0.05, reaches ? 0.26 : 0.16);
-  const pressed = { shift: useTouch(shift), command: useTouch(command), [third]: useTouch(last) };
-  const line = useSeg(p, 0.28, 0.34);
+function Panel({ p, name, reach, redacts, footer }: PanelProps) {
   return (
-    <div className="relative flex h-[37.4em] flex-col overflow-hidden rounded-[1.4em] bg-surface-2 p-[1.2em] md:h-full">
+    <div className="relative flex h-[45em] flex-col overflow-hidden rounded-[1.4em] bg-surface-2 p-[1.2em] md:h-full">
       <div className="mb-[0.9em] flex items-center justify-between">
         <p className="text-[1.15em] font-semibold">{name}</p>
         {footer}
       </div>
       <MiniScreen p={p} redacts={redacts} />
-      <div className="relative mx-auto mt-[0.35em] h-[5.4em] w-[7.6em] shrink-0 text-[3em] md:text-[2.5em]">
+      <div className="mx-auto mt-[0.3em] text-[3.85em] md:text-[2.5em]">
         <Later>
-          <MacKeyboard pressed={pressed} />
-          <Hand pose={pose} move={move} press={{ pinky: shift, thumb: command, [reaches ? "index" : "ring"]: last }} />
-          <KeyOverlay pressed={pressed} />
+          <ReachDiagram p={p} reach={reach} />
         </Later>
-        <ReachLine from="command" to={third} side={reaches ? "left" : "right"} show={line} />
       </div>
     </div>
   );
@@ -138,8 +122,7 @@ export function ShortcutVisual() {
       <Panel
         p={p}
         name={product.name}
-        pose="redactsnap"
-        third="X"
+        reach={redactsnapReach}
         redacts
         footer={
           <span role="group" aria-label="Try the shortcut" className="flex items-center gap-[0.4em]">
@@ -164,8 +147,7 @@ export function ShortcutVisual() {
           <Panel
             p={scene}
             name="Built-in screenshot"
-            pose="builtin"
-            third="4"
+            reach={builtInReach}
             redacts={false}
             footer={
               <span className="flex items-center gap-[0.4em] text-[0.95em] text-ink-2">

@@ -1,14 +1,11 @@
 "use client";
 
 import { m, useTransform, type MotionValue } from "motion/react";
-import { Hand } from "@/components/mockups/Hand";
-import { KeyOverlay } from "@/components/mockups/KeyOverlay";
-import { MacKeyboard } from "@/components/mockups/MacKeyboard";
+import { ReachDiagram, recallReach } from "@/components/mockups/ReachDiagram";
 import { SnapImage } from "@/components/mockups/SnapImage";
 import { Later } from "@/components/ui/Later";
 import { useScene } from "@/components/sections/story/StoryScene";
 import { useSeg } from "@/lib/scroll/useSeg";
-import { useTouch } from "@/lib/scroll/useTouch";
 import { useStep } from "@/lib/scroll/useStep";
 
 const entries = [
@@ -34,11 +31,6 @@ function Arrow({ symbol, p, at }: { symbol: string; p: MotionValue<number>; at: 
 /** ⌥⌘X on a small keyboard, then the Recall HUD stepping through earlier snaps. */
 export function RecallVisual() {
   const p = useScene();
-  const option = useSeg(p, 0.06, 0.13);
-  const command = useSeg(p, 0.1, 0.17);
-  const x = useSeg(p, 0.14, 0.22);
-  const move = useSeg(p, 0, 0.12);
-  const pressed = { option: useTouch(option), command: useTouch(command), X: useTouch(x) };
   const hud = useSeg(p, 0.3, 0.38);
   const hudY = useTransform(hud, [0, 1], ["0.6em", "0em"]);
   const index = useStep(p, (v) => turns.filter((t) => v >= t).length);
@@ -71,11 +63,9 @@ export function RecallVisual() {
           <span className="rounded-full px-[1.4em] py-[0.45em] text-accent shadow-hairline">Delete</span>
         </div>
       </m.div>
-      <div className="absolute bottom-[2.2em] left-[0.7em] h-[5.4em] w-[7.6em] text-[1.95em]">
+      <div className="absolute top-[8em] left-[0.3em] text-[2.15em]">
         <Later>
-          <MacKeyboard pressed={pressed} />
-          <Hand pose="recall" move={move} press={{ ring: option, thumb: command, index: x }} />
-          <KeyOverlay pressed={pressed} />
+          <ReachDiagram p={p} reach={recallReach} labels={false} />
         </Later>
       </div>
       <m.div className="absolute right-[2em] bottom-[3.6em] flex gap-[0.5em] text-[1.2em]" style={{ opacity: hud }}>

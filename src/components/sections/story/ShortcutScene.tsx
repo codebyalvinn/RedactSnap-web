@@ -22,7 +22,7 @@ export function ShortcutScene() {
           <a className="underline underline-offset-2" href={builtInScreenshot.source}>per Apple Support</a>.
         </>
       }
-      summary={`Two keyboards side by side. For ${product.shortcut} the left hand stays on the bottom rows, and the selected text is blurred and copied. For ${builtInScreenshot.shortcut} the index finger reaches up to the 4 key, and the screenshot lands on the Desktop with its text still readable.`}
+      summary={`Two MacBook keyboards side by side, each with a triangle drawn between the three keys. For ${product.shortcut} the triangle is small and stays on the bottom two rows, and the selected text is blurred and copied. For ${builtInScreenshot.shortcut} it stretches up to the 4 key, and the screenshot lands on the Desktop with its text still readable.`}
     />
   );
 }
