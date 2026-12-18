@@ -13,11 +13,11 @@ export const links = {
   /** DMG of the current version (not notarized, see product.notarized). Update together with sha256 and product.version. */
   download: env(
     process.env.NEXT_PUBLIC_DMG_DOWNLOAD_URL,
-    "https://github.com/codebyalvinn/RedactSnap/releases/download/v1.1.0/RedactSnap-1.1.0.dmg",
+    "https://github.com/codebyalvinn/RedactSnap/releases/download/v1.1.1/RedactSnap-1.1.1.dmg",
   ),
   site: env(process.env.NEXT_PUBLIC_SITE_URL, "https://redactsnap.getnimbus.cloud"),
   /** SHA-256 of that exact DMG. The page hides the row when this is empty. */
-  sha256: env(process.env.NEXT_PUBLIC_DMG_SHA256, "76ddf43cd1f698b847edd3f13210f0421eb85fa67f7c3cb91ed1d59dbd745c24"),
+  sha256: env(process.env.NEXT_PUBLIC_DMG_SHA256, "9e01f48eec63808f00c6d9dab659511b3b5a878cd47403ce7a3ecac6b1202702"),
 } as const;
 
 /** False while a link is still the in-page fallback, so the page can say so instead of pretending. */
@@ -29,7 +29,7 @@ export const available = {
 export const product = {
   name: "RedactSnap",
   licenseName: "Lifetime License",
-  version: "1.1.0",
+  version: "1.1.1",
   /** True only once `spctl` reports "source=Notarized Developer ID" for the published DMG. */
   notarized: false,
   tagline: "Screenshots that are safe to share, in one shortcut.",
