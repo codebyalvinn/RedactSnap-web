@@ -115,15 +115,28 @@ export const history = {
  * Opening a build that is not notarized. Steps 1–3 were checked on macOS 26.2 with ad-hoc signed and
  * development-signed test apps (same wording); step 4 comes from Apple's guide. Do not add wording for versions nobody has checked.
  */
+/** File name of the DMG, taken from the download link. */
+const dmgName = links.download.split("/").pop() ?? `${product.name}.dmg`;
+
 export const firstLaunch = {
   testedOn: "macOS 26.2",
   appleGuide: "https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac",
+  /** alvin saw the DMG itself blocked first on 2026-12-18 (macOS 26.2). Whether the app is blocked again is not confirmed. */
   steps: [
-    `Drag ${product.name} to Applications and double-click it. macOS says “${product.name}” Not Opened. Click Done.`,
+    `Double-click ${dmgName} in Downloads. macOS says it was not opened. Click Done.`,
     "Open System Settings › Privacy & Security and scroll down to Security.",
-    `Next to “${product.name}” was blocked to protect your Mac, click Open Anyway. The button stays for about an hour after you try to open the app.`,
-    "Confirm, and enter your Mac password if asked.",
+    `Next to “${dmgName}” was blocked to protect your Mac, click Open Anyway, enter your Mac password, then click Open Anyway again.`,
+    `Drag ${product.name} to Applications and open it. If macOS blocks ${product.name} too, do steps 2 and 3 again for it.`,
   ],
+  /** Why there is a warning at all. Facts only: no "safe" or "verified" claims. */
+  why: `Apple only vouches for apps whose developer pays for an Apple Developer membership and sends each build to Apple to be notarized. ${product.name} is made by a small independent developer who hasn’t done that yet, so macOS can’t tell you who made this build and leaves the choice to you.`,
+  checks: [
+    "Text recognition and blurring run on your Mac. Your screenshots are never uploaded.",
+    "The only network request is license activation, and only when you click Activate.",
+    "It asks for one permission: Screen Recording, for the area you select.",
+  ],
+  /** Shown as code: lets anyone confirm the download is the published file. */
+  verifyCommand: `shasum -a 256 ~/Downloads/${dmgName}`,
 } as const;
 
 /** What happens to a capture, in order. Source: "Arsitektur privasi" in the app README. */

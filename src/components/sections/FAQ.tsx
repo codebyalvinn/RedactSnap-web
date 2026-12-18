@@ -46,7 +46,7 @@ const questions = [
   },
   {
     q: "Why does macOS block the app at first?",
-    a: `${product.name} isn’t notarized by Apple, so macOS refuses to open it until you allow it in System Settings. The Download section lists the steps.`,
+    a: `${product.name} isn’t notarized by Apple, so macOS refuses to open it until you allow it in System Settings. The Download section lists the steps and explains the warning.`,
   },
   {
     q: "Which permissions does it need?",

@@ -50,18 +50,30 @@ export function Download() {
 
         {!product.notarized && (
           <div className="rounded-card bg-surface-2 p-6">
-            <h3 className="text-lead font-semibold">macOS will block the first launch</h3>
+            <h3 className="text-lead font-semibold">macOS will ask you to allow it</h3>
             <p className="mt-2 max-w-[60ch] text-body text-ink-2">
-              {product.name} isn’t notarized, so Apple hasn’t checked this build for malware. It comes from a small
-              independent developer. If you trust the source, you can open it yourself:
+              {product.name} isn’t notarized, so Apple hasn’t checked this build for malware. If you trust the source,
+              you can open it yourself in about a minute:
             </p>
             <ol className="mt-4 list-decimal space-y-2 pl-6 text-body marker:text-ink-2">
               {firstLaunch.steps.map((step) => (
                 <li key={step} className="pl-1">{step}</li>
               ))}
             </ol>
+            <h4 className="mt-6 text-body font-semibold">Why the warning, and what you can check</h4>
+            <p className="mt-2 max-w-[60ch] text-callout text-ink-2">{firstLaunch.why}</p>
+            <ul className="mt-3 list-disc space-y-1.5 pl-6 text-callout text-ink-2 marker:text-ink-3">
+              {firstLaunch.checks.map((check) => (
+                <li key={check} className="pl-1">{check}</li>
+              ))}
+              <li className="pl-1">
+                To check that your download is the file published here, run{" "}
+                <code className="font-mono text-caption break-all select-all">{firstLaunch.verifyCommand}</code> in
+                Terminal and compare the result with the SHA-256 on this page.
+              </li>
+            </ul>
             <p className="mt-4 text-callout text-ink-2">
-              You only do this once per download. Wording checked on {firstLaunch.testedOn}; other versions may differ.{" "}
+              You do this for each new download, updates included. Wording checked on {firstLaunch.testedOn}; other versions may differ.{" "}
               <a className="text-accent underline underline-offset-2 hover:text-accent-hover" href={firstLaunch.appleGuide}>
                 Apple’s guide to opening apps from unknown developers
               </a>
